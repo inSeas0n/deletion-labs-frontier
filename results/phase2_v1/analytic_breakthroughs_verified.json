@@ -1,0 +1,79 @@
+{
+  "t2_rotated_legendre": {
+    "chambers": 13,
+    "nonpeak_bernstein_triangles": 43,
+    "peak_vridge_triangles": 2,
+    "h_star_exact": "(26 - sqrt(71)) / 220",
+    "h_star_float": 0.0798811374,
+    "f2_star_exact": "(27194 + 71*sqrt(71)) / 36300",
+    "f2_star_float": 0.7656269045,
+    "F_2del_star_exact": "(326328 - 852*sqrt(71)) / 244349",
+    "F_2del_star_float": 1.3061192
+  },
+  "unimodular_chirp": {
+    "exact_intact_const": "2/pi",
+    "exact_t1_worst_const": "6/pi",
+    "n_tested": 32000,
+    "checks": [
+      {
+        "case": "intact",
+        "emp": 0.636599,
+        "theory": 0.63662,
+        "err": 2.1e-05
+      },
+      {
+        "case": "t=1 tau=0.25",
+        "emp": 1.273442,
+        "theory": 1.27324,
+        "err": 0.000203
+      },
+      {
+        "case": "t=1 tau=0.50",
+        "emp": 1.909999,
+        "theory": 1.909859,
+        "err": 0.00014
+      },
+      {
+        "case": "t=2 tau=(0.45,0.55)",
+        "emp": 3.11866,
+        "theory": 3.120782,
+        "err": 0.002122
+      },
+      {
+        "case": "t=2 tau=(1/3,2/3)",
+        "emp": 2.547129,
+        "theory": 2.546479,
+        "err": 0.00065
+      }
+    ]
+  },
+  "binary_fresnel_chirp": {
+    "incoherent_invF_exact": "1 - (62/pi^4)*zeta(5)",
+    "incoherent_invF_float": 0.34000492,
+    "incoherent_F_float": 2.941134,
+    "dominant_1333_amp_exact": "512 / (81*sqrt(3)*pi^4)",
+    "dominant_1333_amp_float": 0.03746492,
+    "B_coh_bound_M31": 0.05199742,
+    "universal_F_tdel_floor_M31": 2.551005,
+    "asymptotic_minimax_F_1del": 3.00664,
+    "n_mod_3_checks": {
+      "n65535_mod3_0": {
+        "emp": 0.350356,
+        "leading_theory": 0.340005,
+        "full_M15_theory": 0.346792
+      },
+      "n65536_mod3_1": {
+        "emp": 0.3711,
+        "leading_theory": 0.37245,
+        "full_M15_theory": 0.370519
+      },
+      "n65537_mod3_2": {
+        "emp": 0.310012,
+        "leading_theory": 0.307559,
+        "full_M15_theory": 0.307215
+      }
+    },
+    "n65536_opt_phi_F_int": 3.26036,
+    "n65536_opt_phi_F_del_15cut": 2.99363
+  }
+}

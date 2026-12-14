@@ -1,0 +1,6 @@
+name = "deletion_labs_proofs"
+version = "1.0.0"
+defaultTargets = ["DeletionLabs"]
+
+[[lean_lib]]
+name = "DeletionLabs"

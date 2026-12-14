@@ -1,0 +1,61 @@
+{
+  "fresnel_immunity": [
+    {
+      "n": 100,
+      "F_int": 3.0979,
+      "F_1del": 1.9978,
+      "ratio": 0.6449,
+      "deficit_times_sqrt_n": 3.551,
+      "F_2del_grid": 1.4565
+    },
+    {
+      "n": 200,
+      "F_int": 3.7341,
+      "F_1del": 2.2994,
+      "ratio": 0.6158,
+      "deficit_times_sqrt_n": 5.434,
+      "F_2del_grid": 1.8246
+    },
+    {
+      "n": 400,
+      "F_int": 3.0026,
+      "F_1del": 2.3957,
+      "ratio": 0.7979,
+      "deficit_times_sqrt_n": 4.043,
+      "F_2del_grid": 2.0336
+    },
+    {
+      "n": 800,
+      "F_int": 3.3297,
+      "F_1del": 2.7873,
+      "ratio": 0.8371,
+      "deficit_times_sqrt_n": 4.607,
+      "F_2del_grid": 2.4278
+    },
+    {
+      "n": 1600,
+      "F_int": 3.139,
+      "F_1del": 2.7137,
+      "ratio": 0.8645,
+      "deficit_times_sqrt_n": 5.42,
+      "F_2del_grid": 2.4262
+    },
+    {
+      "n": 3200,
+      "F_int": 3.2487,
+      "F_1del": 2.8765,
+      "ratio": 0.8854,
+      "deficit_times_sqrt_n": 6.481,
+      "F_2del_grid": 2.7425
+    },
+    {
+      "n": 6400,
+      "F_int": 3.1267,
+      "F_1del": 2.8299,
+      "ratio": 0.9051,
+      "deficit_times_sqrt_n": 7.594,
+      "F_2del_grid": 2.7105
+    }
+  ],
+  "legendre_p1601_f2del": 1.3373
+}

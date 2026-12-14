@@ -1,0 +1,517 @@
+{
+  "fetched_at": "2026-12-14",
+  "exact_4_39": [
+    {
+      "n": 4,
+      "opt_E": 1,
+      "opt_count_x0_eq_1": 1,
+      "example": "1100"
+    },
+    {
+      "n": 5,
+      "opt_E": 6,
+      "opt_count_x0_eq_1": 5,
+      "example": "10011"
+    },
+    {
+      "n": 6,
+      "opt_E": 6,
+      "opt_count_x0_eq_1": 1,
+      "example": "100001"
+    },
+    {
+      "n": 7,
+      "opt_E": 15,
+      "opt_count_x0_eq_1": 26,
+      "example": "1000011"
+    },
+    {
+      "n": 8,
+      "opt_E": 19,
+      "opt_count_x0_eq_1": 7,
+      "example": "10101111"
+    },
+    {
+      "n": 9,
+      "opt_E": 20,
+      "opt_count_x0_eq_1": 5,
+      "example": "100100001"
+    },
+    {
+      "n": 10,
+      "opt_E": 24,
+      "opt_count_x0_eq_1": 3,
+      "example": "1011100010"
+    },
+    {
+      "n": 11,
+      "opt_E": 29,
+      "opt_count_x0_eq_1": 8,
+      "example": "10011000001"
+    },
+    {
+      "n": 12,
+      "opt_E": 33,
+      "opt_count_x0_eq_1": 2,
+      "example": "100110000001"
+    },
+    {
+      "n": 13,
+      "opt_E": 38,
+      "opt_count_x0_eq_1": 2,
+      "example": "1001110000010"
+    },
+    {
+      "n": 14,
+      "opt_E": 50,
+      "opt_count_x0_eq_1": 6,
+      "example": "10011000101111"
+    },
+    {
+      "n": 15,
+      "opt_E": 51,
+      "opt_count_x0_eq_1": 4,
+      "example": "101111100011001"
+    },
+    {
+      "n": 16,
+      "opt_E": 63,
+      "opt_count_x0_eq_1": 4,
+      "example": "1010011100000010"
+    },
+    {
+      "n": 17,
+      "opt_E": 64,
+      "opt_count_x0_eq_1": 2,
+      "example": "10100000100110001"
+    },
+    {
+      "n": 18,
+      "opt_E": 68,
+      "opt_count_x0_eq_1": 2,
+      "example": "100011001011111010"
+    },
+    {
+      "n": 19,
+      "opt_E": 73,
+      "opt_count_x0_eq_1": 2,
+      "example": "1011111110001011001"
+    },
+    {
+      "n": 20,
+      "opt_E": 93,
+      "opt_count_x0_eq_1": 12,
+      "example": "10011000101000001011"
+    },
+    {
+      "n": 21,
+      "opt_E": 98,
+      "opt_count_x0_eq_1": 2,
+      "example": "100110001000001111010"
+    },
+    {
+      "n": 22,
+      "opt_E": 98,
+      "opt_count_x0_eq_1": 2,
+      "example": "1111111010001110100110"
+    },
+    {
+      "n": 23,
+      "opt_E": 111,
+      "opt_count_x0_eq_1": 4,
+      "example": "10100011100000001001101"
+    },
+    {
+      "n": 24,
+      "opt_E": 123,
+      "opt_count_x0_eq_1": 6,
+      "example": "101000111000000001001101"
+    },
+    {
+      "n": 25,
+      "opt_E": 136,
+      "opt_count_x0_eq_1": 4,
+      "example": "1111000111011101010010010"
+    },
+    {
+      "n": 26,
+      "opt_E": 148,
+      "opt_count_x0_eq_1": 12,
+      "example": "10011001010100001000001111"
+    },
+    {
+      "n": 27,
+      "opt_E": 157,
+      "opt_count_x0_eq_1": 6,
+      "example": "101010110011100001111111011"
+    },
+    {
+      "n": 28,
+      "opt_E": 165,
+      "opt_count_x0_eq_1": 2,
+      "example": "1000001111110110110101110011"
+    },
+    {
+      "n": 29,
+      "opt_E": 170,
+      "opt_count_x0_eq_1": 2,
+      "example": "10101011001100111000011111111"
+    },
+    {
+      "n": 30,
+      "opt_E": 182,
+      "opt_count_x0_eq_1": 6,
+      "example": "101010110011001110000111111111"
+    },
+    {
+      "n": 31,
+      "opt_E": 187,
+      "opt_count_x0_eq_1": 2,
+      "example": "1111111100001111001100110101010"
+    },
+    {
+      "n": 32,
+      "opt_E": 195,
+      "opt_count_x0_eq_1": 2,
+      "example": "10101010000000011110000110011001"
+    },
+    {
+      "n": 33,
+      "opt_E": 204,
+      "opt_count_x0_eq_1": 2,
+      "example": "101010100000000011110000110011001"
+    },
+    {
+      "n": 34,
+      "opt_E": 216,
+      "opt_count_x0_eq_1": 2,
+      "example": "1010100110011000111100001011111111"
+    },
+    {
+      "n": 35,
+      "opt_E": 233,
+      "opt_count_x0_eq_1": 4,
+      "example": "10110101010000000011110000110011001"
+    },
+    {
+      "n": 36,
+      "opt_E": 245,
+      "opt_count_x0_eq_1": 4,
+      "example": "101100110011110000111101010000000010"
+    },
+    {
+      "n": 37,
+      "opt_E": 262,
+      "opt_count_x0_eq_1": 4,
+      "example": "1010101000011110000000001001100111001"
+    },
+    {
+      "n": 38,
+      "opt_E": 282,
+      "opt_count_x0_eq_1": 4,
+      "example": "10101010110011001111111110110000111100"
+    },
+    {
+      "n": 39,
+      "opt_E": 295,
+      "opt_count_x0_eq_1": 2,
+      "example": "111111111000011110010101011001100110101"
+    }
+  ],
+  "live_32_80": [
+    {
+      "n": 32,
+      "E": 195,
+      "status": "Optimal",
+      "holder": "joegun #353"
+    },
+    {
+      "n": 33,
+      "E": 204,
+      "status": "Optimal",
+      "holder": "joegun #353"
+    },
+    {
+      "n": 34,
+      "E": 216,
+      "status": "Optimal",
+      "holder": "joegun #353"
+    },
+    {
+      "n": 35,
+      "E": 233,
+      "status": "Optimal",
+      "holder": "joegun #353"
+    },
+    {
+      "n": 36,
+      "E": 245,
+      "status": "Optimal",
+      "holder": "joegun #353"
+    },
+    {
+      "n": 37,
+      "E": 262,
+      "status": "Optimal",
+      "holder": "joegun"
+    },
+    {
+      "n": 38,
+      "E": 282,
+      "status": "Optimal",
+      "holder": "joegun #353"
+    },
+    {
+      "n": 39,
+      "E": 295,
+      "status": "Optimal",
+      "holder": "joegun"
+    },
+    {
+      "n": 40,
+      "E": 299,
+      "status": "Medium",
+      "holder": "59.27%"
+    },
+    {
+      "n": 41,
+      "E": 316,
+      "status": "Medium",
+      "holder": "joegun"
+    },
+    {
+      "n": 42,
+      "E": 320,
+      "status": "Medium",
+      "holder": "joegun"
+    },
+    {
+      "n": 43,
+      "E": 349,
+      "status": "Medium",
+      "holder": "joegun"
+    },
+    {
+      "n": 44,
+      "E": 361,
+      "status": "Medium",
+      "holder": "59.27%"
+    },
+    {
+      "n": 45,
+      "E": 374,
+      "status": "Medium",
+      "holder": "joegun"
+    },
+    {
+      "n": 46,
+      "E": 394,
+      "status": "Medium",
+      "holder": "joegun"
+    },
+    {
+      "n": 47,
+      "E": 411,
+      "status": "Medium",
+      "holder": "59.27%"
+    },
+    {
+      "n": 48,
+      "E": 423,
+      "status": "Medium",
+      "holder": "59.27%"
+    },
+    {
+      "n": 49,
+      "E": 432,
+      "status": "Medium",
+      "holder": "59.27%"
+    },
+    {
+      "n": 50,
+      "E": 456,
+      "status": "Medium",
+      "holder": "joegun"
+    },
+    {
+      "n": 51,
+      "E": 473,
+      "status": "Medium",
+      "holder": "59.27%"
+    },
+    {
+      "n": 52,
+      "E": 489,
+      "status": "Medium",
+      "holder": "59.27%"
+    },
+    {
+      "n": 53,
+      "E": 514,
+      "status": "Medium",
+      "holder": "59.27%"
+    },
+    {
+      "n": 54,
+      "E": 522,
+      "status": "Medium",
+      "holder": "59.27%"
+    },
+    {
+      "n": 55,
+      "E": 527,
+      "status": "Medium",
+      "holder": "59.27%"
+    },
+    {
+      "n": 56,
+      "E": 555,
+      "status": "Medium",
+      "holder": "59.27%"
+    },
+    {
+      "n": 57,
+      "E": 568,
+      "status": "Medium",
+      "holder": "59.27%"
+    },
+    {
+      "n": 58,
+      "E": 576,
+      "status": "Medium",
+      "holder": "59.27%"
+    },
+    {
+      "n": 59,
+      "E": 621,
+      "status": "Medium",
+      "holder": "59.27%"
+    },
+    {
+      "n": 60,
+      "E": 625,
+      "status": "Medium",
+      "holder": "59.27%"
+    },
+    {
+      "n": 61,
+      "E": 646,
+      "status": "Medium",
+      "holder": "59.27%"
+    },
+    {
+      "n": 62,
+      "E": 682,
+      "status": "Medium",
+      "holder": "59.27%"
+    },
+    {
+      "n": 63,
+      "E": 699,
+      "status": "Medium",
+      "holder": "joegun"
+    },
+    {
+      "n": 64,
+      "E": 723,
+      "status": "Medium",
+      "holder": "joegun"
+    },
+    {
+      "n": 65,
+      "E": 736,
+      "status": "Medium",
+      "holder": "NUE_13"
+    },
+    {
+      "n": 66,
+      "E": 752,
+      "status": "Medium",
+      "holder": "59.27%"
+    },
+    {
+      "n": 67,
+      "E": 777,
+      "status": "Medium",
+      "holder": "joegun"
+    },
+    {
+      "n": 68,
+      "E": 785,
+      "status": "Medium",
+      "holder": "joegun"
+    },
+    {
+      "n": 69,
+      "E": 814,
+      "status": "Medium",
+      "holder": "NUE_13"
+    },
+    {
+      "n": 70,
+      "E": 842,
+      "status": "Medium",
+      "holder": "59.27%"
+    },
+    {
+      "n": 71,
+      "E": 871,
+      "status": "Medium",
+      "holder": "joegun"
+    },
+    {
+      "n": 72,
+      "E": 887,
+      "status": "Medium",
+      "holder": "joegun"
+    },
+    {
+      "n": 73,
+      "E": 912,
+      "status": "Medium",
+      "holder": "joegun"
+    },
+    {
+      "n": 74,
+      "E": 940,
+      "status": "Medium",
+      "holder": "joegun"
+    },
+    {
+      "n": 75,
+      "E": 949,
+      "status": "Medium",
+      "holder": "qiboqi"
+    },
+    {
+      "n": 76,
+      "E": 969,
+      "status": "Medium",
+      "holder": "joegun"
+    },
+    {
+      "n": 77,
+      "E": 1014,
+      "status": "Medium",
+      "holder": "joegun"
+    },
+    {
+      "n": 78,
+      "E": 1018,
+      "status": "Medium",
+      "holder": "joegun"
+    },
+    {
+      "n": 79,
+      "E": 1035,
+      "status": "Medium",
+      "holder": "joegun"
+    },
+    {
+      "n": 80,
+      "E": 1059,
+      "status": "Medium",
+      "holder": "joegun"
+    }
+  ]
+}

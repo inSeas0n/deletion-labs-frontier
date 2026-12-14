@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software, Lean 4 formalization, cryptographic proof ledgers, or preprint, please cite it as below. Code is MIT-licensed; datasets and witnesses are CC0-1.0; manuscript and docs are CC-BY-4.0."
+title: "Deletion-Robust Low-Autocorrelation Binary Sequences: Exact Symmetry Collapse, General t-Deletion Legendre Ceilings, Fresnel Chirp zeta(5) Resonance Theory, and Exact Optima Through n = 47"
+type: software
+version: "1.0.0"
+date-released: "2026-12-14"
+license:
+  - MIT
+  - CC0-1.0
+  - CC-BY-4.0
+repository-code: "https://github.com/inSeas0n/deletion-labs-frontier"
+url: "https://github.com/inSeas0n/deletion-labs-frontier"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    website: "https://jordanendres.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - low-autocorrelation-binary-sequences
+  - labs
+  - deletion-channels
+  - legendre-sequences
+  - fresnel-chirp
+  - diophantine-resonance
+  - merit-factor
+  - lean4
+  - formal-verification
+  - cuda
+  - swar
+  - dp4a
+  - tabu-search
+  - exhaustive-search

@@ -1,0 +1,7 @@
+{
+  "f_q_chA": "32*tau**3/3 - 4*tau**2 + 2*tau + 1/6",
+  "f_q_chB": "32*tau**3/3 - 4*tau**2 - 2*tau + 7/6",
+  "dfA": "2*(16*tau**2 - 4*tau + 1)",
+  "dfB": "2*(16*tau**2 - 4*tau - 1)",
+  "witness_lower_bound": "32*delta**3/3 + 4*delta**2 + 7/12"
+}

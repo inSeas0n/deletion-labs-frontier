@@ -1,0 +1,180 @@
+{
+  "proved_40_46": [
+    {
+      "n": 40,
+      "opt_E": 299,
+      "F_del": 2.54348,
+      "opt_count_x0_eq_1": 2,
+      "unique_z2xz2_orbits": 1,
+      "d_outer": 9,
+      "shards_verified": 33,
+      "gpu_sec": 3.101,
+      "eff_Gseq_s": 177.28,
+      "witnesses": [
+        {
+          "sequence": "1111111111000011110010101011001100110101",
+          "mult": 2,
+          "worst_p": 38,
+          "min_1flip_cliff": 88,
+          "max_run": 10
+        }
+      ]
+    },
+    {
+      "n": 41,
+      "opt_E": 316,
+      "F_del": 2.53165,
+      "opt_count_x0_eq_1": 2,
+      "unique_z2xz2_orbits": 1,
+      "d_outer": 9,
+      "shards_verified": 33,
+      "gpu_sec": 9.768,
+      "eff_Gseq_s": 112.57,
+      "witnesses": [
+        {
+          "sequence": "11111111100001111001010101100011001100101",
+          "mult": 2,
+          "worst_p": 9,
+          "min_1flip_cliff": 84,
+          "max_run": 9
+        }
+      ]
+    },
+    {
+      "n": 42,
+      "opt_E": 320,
+      "F_del": 2.62656,
+      "opt_count_x0_eq_1": 2,
+      "unique_z2xz2_orbits": 1,
+      "d_outer": 9,
+      "shards_verified": 33,
+      "gpu_sec": 18.342,
+      "eff_Gseq_s": 119.89,
+      "witnesses": [
+        {
+          "sequence": "101010100000010000111100001001111001100110",
+          "mult": 2,
+          "worst_p": 26,
+          "min_1flip_cliff": 84,
+          "max_run": 6
+        }
+      ]
+    },
+    {
+      "n": 43,
+      "opt_E": 349,
+      "F_del": 2.52722,
+      "opt_count_x0_eq_1": 4,
+      "unique_z2xz2_orbits": 2,
+      "d_outer": 9,
+      "shards_verified": 65,
+      "gpu_sec": 39.426,
+      "eff_Gseq_s": 111.55,
+      "witnesses": [
+        {
+          "sequence": "1011010000010111111101011110001110011001101",
+          "mult": 2,
+          "worst_p": 23,
+          "min_1flip_cliff": 48,
+          "max_run": 7
+        },
+        {
+          "sequence": "1010111111111000001110100111001100101100101",
+          "mult": 2,
+          "worst_p": 2,
+          "min_1flip_cliff": 56,
+          "max_run": 9
+        }
+      ]
+    },
+    {
+      "n": 44,
+      "opt_E": 361,
+      "F_del": 2.56094,
+      "opt_count_x0_eq_1": 4,
+      "unique_z2xz2_orbits": 2,
+      "d_outer": 10,
+      "shards_verified": 129,
+      "gpu_sec": 80.288,
+      "eff_Gseq_s": 109.56,
+      "witnesses": [
+        {
+          "sequence": "10101000101111000001101101111110111100111001",
+          "mult": 2,
+          "worst_p": 8,
+          "min_1flip_cliff": 100,
+          "max_run": 6
+        },
+        {
+          "sequence": "10011100111010101000000000111100001011001001",
+          "mult": 2,
+          "worst_p": 40,
+          "min_1flip_cliff": 84,
+          "max_run": 9
+        }
+      ]
+    },
+    {
+      "n": 45,
+      "opt_E": 374,
+      "F_del": 2.58824,
+      "opt_count_x0_eq_1": 2,
+      "unique_z2xz2_orbits": 1,
+      "d_outer": 10,
+      "shards_verified": 129,
+      "gpu_sec": 154.842,
+      "eff_Gseq_s": 113.61,
+      "witnesses": [
+        {
+          "sequence": "110011100111010101000000000111100001011001001",
+          "mult": 2,
+          "worst_p": 27,
+          "min_1flip_cliff": 60,
+          "max_run": 9
+        }
+      ]
+    },
+    {
+      "n": 46,
+      "opt_E": 394,
+      "F_del": 2.5698,
+      "opt_count_x0_eq_1": 2,
+      "unique_z2xz2_orbits": 1,
+      "d_outer": 10,
+      "shards_verified": 257,
+      "gpu_sec": 193.153,
+      "eff_Gseq_s": 182.16,
+      "witnesses": [
+        {
+          "sequence": "1010100011001110011111101111110000011011011010",
+          "mult": 2,
+          "worst_p": 23,
+          "min_1flip_cliff": 72,
+          "max_run": 6
+        }
+      ]
+    },
+    {
+      "n": 47,
+      "opt_E": 411,
+      "F_del": 2.57421,
+      "opt_count_x0_eq_1": 2,
+      "unique_z2xz2_orbits": 1,
+      "d_outer": 10,
+      "shards_verified": 513,
+      "gpu_sec": 369.873,
+      "eff_Gseq_s": 190.25,
+      "witnesses": [
+        {
+          "sequence": "10101011100111001100000010000001111100100100101",
+          "mult": 2,
+          "worst_p": 24,
+          "min_1flip_cliff": 32,
+          "max_run": 6
+        }
+      ]
+    }
+  ],
+  "errors": 0,
+  "nc4_flips_checked": 435
+}

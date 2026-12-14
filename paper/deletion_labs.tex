@@ -1,0 +1,621 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amsfonts,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!65!black,
+  pdftitle={Deletion-Robust Low-Autocorrelation Binary Sequences},
+  pdfauthor={Jordan D. Endres}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Edel}{E_{\mathrm{del}}}
+\newcommand{\Et}{E_{t\text{-}\mathrm{del}}}
+\newcommand{\Fdel}{F_{\mathrm{del}}}
+\newcommand{\Fint}{F_{\mathrm{int}}}
+\newcommand{\C}{\mathcal{C}}
+
+\title{\textbf{Deletion-Robust Low-Autocorrelation Binary Sequences:\\
+Exact Symmetry Collapse, General $t$-Deletion Legendre Ceilings,\\
+Fresnel Chirp $\zeta(5)$ Resonance Theory, and Exact Optima Through $n = 47$}}
+
+\author{Jordan D.\ Endres\\
+\small Independent Researcher\\
+\small \texttt{jdendres93@gmail.com} \quad$\cdot$\quad ORCID: \href{https://orcid.org/0009-0007-1081-324X}{0009-0007-1081-324X} \quad$\cdot$\quad \href{https://jordanendres.com}{jordanendres.com}}
+
+\date{December 14, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We investigate the minimax single-deletion Low-Autocorrelation Binary Sequence (Deletion-LABS) problem: given $s \in \{\pm 1\}^n$, minimize the worst-case aperiodic sidelobe energy $\Edel(s) = \max_{0 \le p < n} E(s^{(-p)})$ over all $n$ single-symbol deletions, with associated deletion merit factor $\Fdel(s) = (n-1)^2 / (2\,\Edel(s))$. Although closely related to the classical Bernasconi--Golay--Mertens LABS problem, single deletion fundamentally alters the algebraic symmetry, the analytic asymptotic hierarchy, and the algorithmic search landscape.
+
+We establish four main results with strict separation between machine-checked formal proofs, analytic theorems, and empirical scaling laws:
+\begin{enumerate}
+  \item \textbf{Formal Structural Theory (26 Zero-Sorry Lean 4 Theorems + 3 Negative Controls).} Using Init-only Lean 4.36.0 (\texttt{0 sorryAx}), we prove exact $\mathbb{Z}_2 \times \mathbb{Z}_2$ invariance, classic LABS order-8 invariance, exact 2-block and 3-block \emph{Cross-Cut Lag-Shift Decompositions} explaining why alternating sign flips collapse the symmetry group from order 8 to order 4 (with witnesses for both $t=1$ at $n=4$ and $t=2$ at $n=6$), a \emph{Universal Cross-Cut Parseval Identity} $\sum_{k \ge 1} (C_k^{\mathrm{LR}})^2 = |L||R| + 2\sum_{k \ge 1} C_k(L) C_k(R)$, exact mod-4 parity $\Et(s) \equiv \lfloor(n-t)/2\rfloor \pmod 4$ for arbitrary $t$ deletions, Multi-Deletion Mertens pruning soundness, GPU Gray/endpoint update identities, and exact integer / $\mathbb{Z}[\sqrt{71}]$ algebraic certificates for our $t=1$ and $t=2$ Legendre ceilings, paired with 3 failing negative \texttt{.lean} controls.
+  \item \textbf{Exact General $t$-Deletion Rotated Legendre Surface and Exact $t = 1, 2$ Ceilings.} From the exact polynomial identity $b(z) = \sum_{a=0}^t z^{-a} P_a(z)$ and an airtight two-case mixed Weil--Perel'muter bound ($O(p^{-1/2}\log^4 p)$ uniform cross-shift decay), we generalize H{\o}holdt--Jensen (1988) to arbitrary fixed $t$ deletions. For $t = 1$, we prove the exact ceiling $\sup_r \lim_{p\to\infty} \Fdel(\chi_p^{(r)}) = \mathbf{12/7} \approx 1.7143$, uniquely attained at $r^\star = 1/4, \tau^\star \in \{1/4, 3/4\}$ ($-71.43\%$ collapse from classical $6$). For $t = 2$, we prove and globally certify across all 13 exact rational polygonal chambers that $\sup_r \lim_{p\to\infty} F_{2\text{-del}}(\chi_p^{(r)}) = (326328 - 852\sqrt{71})/244349 \approx \mathbf{1.3061}$, uniquely at $r^\star = 1/4$ with origin-straddling cuts $\tau^\star = \frac{1}{4} \pm \frac{26-\sqrt{71}}{220}$ ($-78.23\%$ collapse).
+  \item \textbf{Fresnel Chirp $t$-Deletion Laws, $\zeta(5)$ Floor, and Diophantine Harmonic Resonance.} For unimodular linear chirps $z_j = \exp(i\pi(j+\frac{1}{2})^2/n)$ at distinct interior cuts $\tau_1, \dots, \tau_t$, we prove the exact scaling law $\sqrt{n}/F_{t\text{-del}} \to \frac{2}{\pi}(1 + 2\sum_{r=1}^t \sin^2(\pi\tau_r))$, giving $F_{t\text{-del}}(z) \sim \frac{\pi}{2(2t+1)}\sqrt{n} \to \infty$. For $M$-harmonic band-limited real Fresnel chirps, stationary phase proves that every fixed-$t$ deletion leaves the incoherent floor $1 - \frac{62}{\pi^4}\zeta(5) \approx 0.340005$ ($F_{\mathrm{incoh}} \approx 2.9411$) completely invariant, while coherent Diophantine harmonic quadruples led by $((+1,0),(-3,-1);(+3,0),(+3,1))$ produce an exact $\frac{512}{81\sqrt{3}\pi^4}\sin(8\phi - \frac{4\pi n}{3})$ resonance. Hard-clipped binary Fresnel chirps match this prediction through $n = 262{,}144$ ($\le 0.0032$ error), explaining their $n \bmod 3$ periodicity, why optimal-phase $\Fdel/\Fint \to 0.920 < 1$, explicit analytic $\Fdel > 3.00$ ($\approx 3.007$ at $\phi^\star \approx 21.1^\circ$), universal multi-deletion floor $F_{t\text{-del}} \ge 2.55$, and the monotone run-length law $\ell_{\max}(n) \approx \sqrt{2n}$.
+  \item \textbf{Exact Optimality Through $n = 47$ and First Verified $\Fdel > 3.00$ Sequence.} Using a zero-spill register-resident SWAR + hardware \texttt{dp4a} \texttt{sm\_89} GPU Gray-code engine reaching $190.25\text{ Gseq/s}$ effective ($<8\text{ MiB}$ VRAM), we extend the exact Deletion-LABS frontier by 8 consecutive lengths from $n = 39$ through $n = 47$ ($2^{47} \approx 1.41 \times 10^{14}$ sequences), auditing $1{,}192/1{,}192$ SHA-256 outer shards via zero-shared-code CPU replay and pure-Python negative controls. Beyond exact enumeration, a block-per-replica $L_4$-smoothed minimax GPU Tabu + Delete-Reinsert solver establishes new open benchmarks at $n = 100, 128, 150, 200$, discovering a verified $n = 200$ binary sequence exceeding $\Fdel > 3.00$ ($\Edel = 6559$, $\Fdel = 3.0188$, $+252$ 1-flip cliff).
+\end{enumerate}
+\end{abstract}
+
+\section{Introduction}
+
+Finding binary sequences $b \in \{\pm 1\}^m$ with minimal aperiodic autocorrelation sidelobe energy
+\begin{equation}
+  E(b) = \sum_{k=1}^{m-1} C_k(b)^2, \qquad C_k(b) = \sum_{i=0}^{m-1-k} b_i b_{i+k},
+  \label{eq:classic-energy}
+\end{equation}
+and maximal Golay merit factor $F(b) = m^2 / (2\,E(b))$ is the classical Low-Autocorrelation Binary Sequence (LABS) problem \cite{golay1977,golay1983,mertens1996,packebusch2016}. In communication synchronization, radar pulse compression, and statistical physics (the Bernasconi spin-glass model), classical LABS exhibits an order-8 symmetry group generated by complementation, reversal, and alternating sign flips $b_i \mapsto (-1)^i b_i$. Asymptotically, the highest known explicit merit factors belong to cyclically shifted Legendre sequences ($\Fint \to 6.000$ at quarter-shift $r = 1/4$, proved by H{\o}holdt and Jensen \cite{hoholdt1988}) and their appended extensions ($\Fint \to 6.342061\dots$, proved by Borwein, Choi, and Jedwab \cite{borwein2004} and unified via $L^4$ Littlewood polynomial norms by Jedwab, Katz, and Schmidt \cite{jedwab2013}).
+
+In timing-jitter, insertion/deletion, and synchronization-loss channels, however, losing even a single symbol splits a sequence into left and right blocks whose relative index shifts by one. This motivates the \emph{minimax single-deletion LABS} problem (formulated as discrete benchmark \texttt{P102} on MinMax Arena \cite{minmaxarena2026}):
+\begin{definition}[Deletion-LABS and $t$-Deletion LABS]
+For $s \in \{\pm 1\}^n$ and $0 \le p < n$, let $s^{(-p)} \in \{\pm 1\}^{n-1}$ denote $s$ with coordinate $p$ deleted. The worst-case single-deletion sidelobe energy and deletion merit factor are
+\begin{equation}
+  \Edel(s) = \max_{0 \le p < n} E\!\left(s^{(-p)}\right), \qquad \Fdel(s) = \frac{(n-1)^2}{2\,\Edel(s)}.
+\end{equation}
+More generally, for $0 \le t \le n$, let $\mathcal{D}_t(s)$ denote the set of all $\binom{n}{t}$ subsequences of length $n-t$ obtained by deleting $t$ positions from $s$, and define $\Et(s) = \max_{b \in \mathcal{D}_t(s)} E(b)$ and $F_{t\text{-del}}(s) = (n-t)^2 / (2\,\Et(s))$.
+\end{definition}
+
+Prior to this work, exact global optima $\Edel^\star(n)$ were known only through $n = 39$ (established by unpruned 4-core CPU Gray-code search in $\approx 780\text{ s}$ for $n = 39$ \cite{minmaxarena2026}), while no closed-form asymptotic theory existed explaining how classical low-autocorrelation constructions behave under single deletions.
+
+\paragraph{Epistemic Tiering.} Throughout this paper we separate three tiers of claims:
+\begin{itemize}
+  \item \textbf{Tier 1 (Machine-Checked Formal Theorems):} 26 theorems verified in Init-only Lean 4.36.0 (\texttt{lean/DeletionLabs.lean}, zero \texttt{sorryAx}, axioms strictly standard), including 3-block ($t=2$) Cross-Cut Decomposition and exact integer / $\mathbb{Z}[\sqrt{71}]$ algebraic certificates for our $t=1$ and $t=2$ Legendre ceilings, paired with 3 failing negative \texttt{.lean} controls (\texttt{lean/neg/}).
+  \item \textbf{Tier 2 (Analytic Theorems \& Cryptographically Audited Exhaustive Proofs):} Our mixed Weil--Perel'muter cross-shift lemma (Lemma~\ref{lem:mixed-weil}), exact fixed-$t$ Rotated Legendre merit surface (Theorem~\ref{thm:legendre-surface}), exact $t=1$ ($12/7$, Theorem~\ref{thm:legendre-12-7}) and globally Bernstein-certified $t=2$ ($1.3061$, Theorem~\ref{thm:legendre-t2}) ceilings, exact unimodular and $M$-harmonic band-limited Fresnel chirp theorems (Theorems~\ref{thm:unimodular-chirp}--\ref{thm:bandlimited-chirp}), and exact global optima for $n = 40..47$ audited across $1{,}192$ SHA-256 outer shards by independent zero-shared-code C++ and pure-Python verifiers.
+  \item \textbf{Tier 3 (Hard-Clipped $M \to \infty$ Confirmation \& Empirical Benchmarks):} Confirmation of the $\zeta(5)$ + Diophantine $(1,-3;3,3)$ binary chirp limit through $n = 262{,}144$ (Proposition~\ref{prop:fresnel}, explicitly noting the discontinuous $\operatorname{sgn}$ $M \to \infty / n \to \infty$ interchange), the $\ell_{\max}(n) \approx \sqrt{2n}$ run-length law, and blind GPU discovery benchmarks through $n = 200$.
+\end{itemize}
+
+\section{Structural Theory and Lean 4 Formalization}
+\label{sec:lean}
+
+Every algebraic identity used in our asymptotic theory and in our GPU exact search engine is formalized directly against the exact list-level definition of $\Edel$ and $\Et$ in Init-only Lean 4.36.0 (\texttt{lean -D warningAsError=true -D warn.sorry=true}, zero Mathlib dependencies, zero \texttt{sorryAx}).
+
+\subsection{Cross-Cut Lag-Shift Decomposition and Symmetry Collapse}
+
+Let $L = s_{0..p-1}$ and $R = s_{p+1..n-1}$, so that $s^{(-p)} = L \,\|\, R$. For any lag $k \ge 1$, define the cross-cut correlation between $L$ and $R$ as
+\begin{equation}
+  C_k^{\mathrm{LR}}(L, R) = \sum_{\substack{0 \le i < |L| \\ |L| \le i+k < |L|+|R|}} L_i R_{i+k-|L|} = \sum_{\substack{0 \le i < p \\ p \le i+k < n-1}} s_i s_{i+k+1}.
+\end{equation}
+Notice that every cross-cut pair in $s^{(-p)}$ at lag $k$ is a \emph{lag-$(k+1)$} pair of the original sequence $s$.
+
+\begin{theorem}[Cross-Cut Lag-Shift Decomposition \& Alternating-Flip Obstruction]
+\label{thm:crosscut}
+For every $s \in \{\pm 1\}^n$, deletion position $0 \le p < n$, and lag $k \ge 1$
+(\emph{Lean:} \texttt{autocorr\_deleteAt\_decomp}, \texttt{autocorr\_deleteAt\_altFlip}):
+\begin{equation}
+  C_k\!\left(s^{(-p)}\right) = C_k(L) + C_k(R) + C_k^{\mathrm{LR}}(L, R).
+  \label{eq:crosscut-decomp}
+\end{equation}
+Under the alternating sign flip $(\mathrm{altFlip}\,s)_i = (-1)^i s_i$, intact autocorrelation satisfies $C_k(\mathrm{altFlip}\,b) = (-1)^k C_k(b)$ and hence $E(\mathrm{altFlip}\,b) = E(b)$ for all $b$ (Lean: \texttt{energy\_altFlip}). Under single deletion, however,
+\begin{equation}
+  C_k\!\left((\mathrm{altFlip}\,s)^{(-p)}\right) = (-1)^k \Big( C_k(L) + C_k(R) - C_k^{\mathrm{LR}}(L, R) \Big).
+  \label{eq:altflip-sign}
+\end{equation}
+Consequently, $\Edel$ is invariant under the order-4 group $\mathbb{Z}_2 \times \mathbb{Z}_2 = \langle s \mapsto -s,\, s \mapsto s^R \rangle$, but alternating sign flips strictly break invariance: for $s = (+1,+1,-1,-1)$, $E(\mathrm{altFlip}\,s) = E(s)$ whereas $\Edel(s) = 1 \neq 5 = \Edel(\mathrm{altFlip}\,s)$.
+\end{theorem}
+
+Equation~\eqref{eq:altflip-sign} exposes the exact algebraic mechanism of symmetry collapse: intact intra-block pairs $(s_i, s_{i+k})$ acquire phase $(-1)^k$, whereas cross-cut pairs $(s_i, s_{i+k+1})$ are shifted by one index across the deletion boundary and acquire $(-1)^{k+1} = -(-1)^k$, turning destructive cancellation between $C_k(L)+C_k(R)$ and $C_k^{\mathrm{LR}}(L,R)$ into constructive addition. The same obstruction persists under multi-deletions: for $t = 2$ and $s = (+1,+1,+1,-1,-1,-1)$, Lean certifies $E(\mathrm{altFlip}\,s) = E(s)$ while $E_{2\text{-del}}(s) = 6 \neq 14 = E_{2\text{-del}}(\mathrm{altFlip}\,s)$ (\texttt{altFlip\_breaks\_delEnergyT2}).
+
+\subsection{Universal Cross-Cut Parseval Identity}
+
+A second exact algebraic identity links the cross-cut squared energy directly to the inner product of the intact block autocorrelations $C_k(L)$ and $C_k(R)$.
+
+\begin{theorem}[Universal Cross-Cut Parseval Identity; Lean: \texttt{crossCorr\_sq\_sum\_eq\_parseval}]
+\label{thm:parseval}
+For every pair of binary sequences $L \in \{\pm 1\}^{|L|}$ and $R \in \{\pm 1\}^{|R|}$,
+\begin{equation}
+  \sum_{k=1}^{|L|+|R|-1} \big(C_k^{\mathrm{LR}}(L, R)\big)^2 = |L|\,|R| + 2 \sum_{k=1}^{\min(|L|,|R|)-1} C_k(L)\,C_k(R).
+  \label{eq:crosscut-parseval}
+\end{equation}
+\end{theorem}
+\begin{proof}[Proof idea (formalized by structural induction in Lean 4)]
+Because $L$ and $R$ are contiguous disjoint blocks, $C_k^{\mathrm{LR}}(L, R) = 0$ for all non-positive lags when $L$ precedes $R$, so by Parseval's theorem,
+\[
+  \sum_{k \ge 1} \big(C_k^{\mathrm{LR}}(L, R)\big)^2
+  = \frac{1}{2\pi}\int_0^{2\pi} |L(e^{i\theta})|^2 |R(e^{i\theta})|^2\,d\theta
+  = \sum_{k \in \mathbb{Z}} C_k(L) C_k(R)
+  = |L||R| + 2\sum_{k \ge 1} C_k(L)C_k(R).
+\]
+In \texttt{DeletionLabs.lean}, we prove \eqref{eq:crosscut-parseval} purely constructively by structural induction on $L = x :: xs$ via the elementary index-swap lemma $\sum_{j=0}^{|R|-1} R_j \sum_{t \ge 0} xs_t R_{j+1+t} = \sum_{t=0}^{|xs|-1} xs_t C_{t+1}(R)$.
+\end{proof}
+
+\subsection{Mod-4 Parity, Multi-Deletion Generalization, and Kernel Bridge}
+
+For any $b \in \{\pm 1\}^m$, $C_k(b) \equiv m - k \pmod 2$, so $C_k(b)^2 \equiv (m-k)\bmod 2 \pmod 4$ and summing over $1 \le k < m$ yields $E(b) \equiv \lfloor m/2 \rfloor \pmod 4$. Since every $t$-deletion subsequence $b \in \mathcal{D}_t(s)$ has length $m = n - t$ and $\Et(s)$ is attained by some $b^\star \in \mathcal{D}_t(s)$:
+
+\begin{theorem}[Mod-4 Parity \& Kernel Verification Identities]
+\label{thm:mod4-kernel}
+For every $s \in \{\pm 1\}^n$ and $0 \le t \le n$:
+\begin{enumerate}
+  \item $\Et(s) \equiv \lfloor (n - t) / 2 \rfloor \pmod 4$; hence any strict improvement over a valid incumbent $U$ satisfies $\Et(s) \le U - 4$ (\texttt{delEnergyT\_mod4}, \texttt{delEnergyT\_strict\_beat\_drops\_by\_4}).
+  \item Endpoint shift ($p = n-1$ from $p = 0$): for $1 \le k < n-1$, $C_k(s^{(-(n-1))}) = C_k(s^{(-0)}) + s_0 s_k - s_{n-1-k} s_{n-1}$ (\texttt{autocorr\_delete\_last\_eq\_delete\_first\_shift}).
+  \item Gray-code single-bit flip: flipping $b_j \mapsto -b_j$ updates $C_k(b) \mapsto C_k(b) + 2d_k$ and $C_k(b)^2 \mapsto C_k(b)^2 + 4 d_k (C_k(b) + d_k)$, where $d_k = -b_j (\mathbf{1}_{k \le j} b_{j-k} + \mathbf{1}_{j+k < m} b_{j+k})$ (\texttt{autocorr\_flipAt}, \texttt{gray\_sq\_delta}).
+  \item Multi-Deletion Mertens pruning: if any deletion template $p$ has lag-summed Mertens lower bound $\mathrm{LB}_p > B$, then $\Edel(s) > B$ (\texttt{mertens\_lag\_lb\_sound}, \texttt{mertens\_sum\_lb\_sound}, and \texttt{multi\_del\_prune\_sound}).
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:lean} summarizes all 26 zero-sorry theorems verified in \texttt{lean/DeletionLabs.lean} (accompanied by 3 paired negative controls in \texttt{lean/neg/} confirmed to fail typechecking).
+
+\begin{table}[t]
+\centering
+\caption{Inventory of all 26 zero-sorry theorems in \texttt{lean/DeletionLabs.lean} (Init-only Lean 4.36.0, compiled with \texttt{-D warningAsError=true -D warn.sorry=true}; zero \texttt{sorryAx}; paired with 3 failing negative controls in \texttt{lean/neg/}).}
+\label{tab:lean}
+\resizebox{\textwidth}{!}{%
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Category} & \textbf{Lean Theorem Identifiers} & \textbf{Axioms} \\
+\midrule
+$\mathbb{Z}_2^2$ \& Classic & \texttt{delEnergy\_neg}, \texttt{delEnergy\_reverse}, \texttt{energy\_altFlip} & \texttt{propext, Quot.sound} \\
+Cross-Cut \& Break & \texttt{autocorr\_deleteAt\_decomp}, \texttt{autocorr\_deleteAt\_altFlip}, & \texttt{propext, Quot.sound} \\
+& \texttt{autocorr\_three\_block\_decomp}, \texttt{altFlip\_breaks\_delEnergy} & \texttt{propext, Quot.sound} \\
+Cross-Cut Parseval & \texttt{crossCorr\_sq\_sum\_eq\_parseval} & \texttt{propext, Quot.sound} \\
+Mod-4 Parity ($t=1$) & \texttt{delEnergy\_mod4}, \texttt{strict\_beat\_drops\_by\_4} & \texttt{propext, Quot.sound} \\
+GPU Kernel Bridge & \texttt{autocorr\_delete\_last\_eq\_delete\_first\_shift}, & \texttt{propext, Quot.sound} \\
+& \texttt{autocorr\_flipAt}, \texttt{gray\_sq\_delta} & \texttt{propext, Quot.sound} \\
+Mertens Pruning & \texttt{mertens\_lag\_lb\_sound}, \texttt{mertens\_sum\_lb\_sound}, & \texttt{propext, Quot.sound} \\
+& \texttt{multi\_del\_prune\_sound} & \texttt{propext, Quot.sound} \\
+Generalized $t$-Del & \texttt{delEnergyT\_neg}, \texttt{delEnergyT\_reverse}, \texttt{delEnergyT\_mod4}, & \texttt{propext, Quot.sound*} \\
+& \texttt{delEnergyT\_strict\_beat\_drops\_by\_4}, \texttt{altFlip\_breaks\_delEnergyT2} & \texttt{propext} \\
+Legendre $t{=}1,2$ Alg. & \texttt{legendre\_t1\_chamberA\_le\_7\_12}, \texttt{legendre\_t1\_chamberB\_le\_7\_12}, & \texttt{propext, Choice, Quot*} \\
+($\mathbb{Z}$ \& $\mathbb{Z}[\sqrt{71}]$) & \texttt{legendre\_t1\_witness\_ge\_7\_12}, \texttt{legendre\_t2\_ridge\_le\_f2\_star}, & \texttt{propext, Choice, Quot*} \\
+& \texttt{legendre\_t2\_witness\_pos} & \texttt{propext, Choice, Quot*} \\
+\bottomrule
+\end{tabular}%
+}
+\par\smallskip
+\parbox{\linewidth}{\centering\footnotesize * \texttt{delEnergyT\_reverse} and \texttt{grind}-discharged integer/$\mathbb{Z}[\sqrt{71}]$ polynomial identities use standard \texttt{Classical.choice}; zero \texttt{sorryAx}.}
+\end{table}
+
+\section{Exact Asymptotic Collapse of Rotated Legendre Sequences Under \texorpdfstring{$t$}{t} Deletions}
+\label{sec:legendre}
+
+For an odd prime $p$, let $\chi_p(j) = \left(\frac{j}{p}\right)$ for $j \not\equiv 0 \pmod p$ and $\chi_p(0) = 1$, and define the cyclically shifted Legendre sequence $\chi_p^{(r)}$ of shift fraction $r \in [0, 1)$ by $(\chi_p^{(r)})_j = \chi_p(j + \lfloor r p \rfloor \bmod p)$ for $0 \le j < p$. H{\o}holdt and Jensen \cite{hoholdt1988} proved that its classical intact merit factor obeys
+\begin{equation}
+  \lim_{p \to \infty} \frac{1}{\Fint(\chi_p^{(r)})} = \frac{1}{6} + 8\!\left(r - \frac{1}{4}\right)^2 \quad \text{for } r \in \left[0, \tfrac{1}{2}\right],
+\end{equation}
+achieving $\sup_r \lim_{p \to \infty} \Fint(\chi_p^{(r)}) = 6$ at $r = 1/4$. We now establish the exact asymptotic merit surface for arbitrary fixed $t \ge 0$ deletions and determine the exact minimax ceilings for $t = 1$ and $t = 2$.
+
+\subsection{Block-Shift Polynomial Identity and Mixed Weil Cross-Shift Bound}
+
+Deleting $t$ indices $0 \le p_1 < \dots < p_t < p$ from $s = \chi_p^{(r)}$ partitions the remaining $p - t$ symbols into $t + 1$ contiguous blocks $B_0, \dots, B_t$. Every element $i \in B_a$ shifts left by exactly $a$ positions in $b = B_0 \,\|\, \dots \,\|\, B_t$, giving the exact finite-$n$ Laurent polynomial identity (formalized at the autocorrelation level for $t=1, 2$ via \texttt{autocorr\_deleteAt\_decomp} and \texttt{autocorr\_three\_block\_decomp}):
+\begin{equation}
+  b(z) = \sum_{a=0}^{t} z^{-a} P_a(z), \qquad P_a(z) = \sum_{i \in B_a} s_i z^i.
+  \label{eq:poly-shift}
+\end{equation}
+Writing $|b(z)|^2 = \sum_{\Delta=-t}^{t} z^{-\Delta} Q_\Delta(z)$ with $Q_\Delta(z) = \sum_{c - a = \Delta} P_c(z)\overline{P_a(z)}$ and applying Parseval's identity $2 E(b) + (p-t)^2 = \frac{1}{2\pi}\int_0^{2\pi} |b(e^{i\theta})|^4\,d\theta$ yields
+\begin{equation}
+  2 E(b) + (p-t)^2 = \sum_{\Delta = -t}^{t} \frac{1}{2\pi}\int_0^{2\pi} |Q_\Delta(e^{i\theta})|^2\,d\theta + \sum_{\Delta \neq \Delta'} \frac{1}{2\pi}\int_0^{2\pi} e^{i(\Delta' - \Delta)\theta} Q_\Delta(e^{i\theta}) \overline{Q_{\Delta'}(e^{i\theta})}\,d\theta.
+  \label{eq:l4-shift-split}
+\end{equation}
+
+\begin{lemma}[Airtight Mixed Weil Cross-Shift Interference Bound]
+\label{lem:mixed-weil}
+For any fixed integer shift $\delta \neq 0$ and any four contiguous blocks $A_1, A_2, A_3, A_4$ of $s = \chi_p^{(r)}$ (with corresponding block polynomials $P_1, P_2, P_3, P_4$),
+\begin{equation}
+  \mathcal{I}_p^{(\delta)} := \frac{1}{p^2}\cdot \frac{1}{2\pi}\int_0^{2\pi} e^{i\delta \theta} P_1(e^{i\theta})\overline{P_2(e^{i\theta})} P_3(e^{i\theta})\overline{P_4(e^{i\theta})}\,d\theta = O\!\left(\frac{\log^4 p}{\sqrt{p}}\right),
+\end{equation}
+uniformly over $r \in [0, 1)$ and all block endpoints as odd primes $p \to \infty$.
+\end{lemma}
+
+\begin{proof}
+Replacing the single coordinate where $j + s_0 \equiv 0 \pmod p$ ($s_0 = \lfloor r p \rfloor$) from $+1$ to $0$ perturbs each $P_\ell(e^{i\theta})$ by at most $1$ uniformly in $\theta$, altering $\mathcal{I}_p^{(\delta)}$ by $O(1/p)$. Expanding $\chi_p(n) = \overline{g_p}^{-1}\sum_{m=0}^{p-1} \chi_p(m) e^{2\pi i m n/p}$ with $|g_p| = \sqrt{p}$ and setting $H_\ell(w) = \frac{1}{p}\sum_{j' \in A_\ell + s_0} e^{2\pi i j' w/p}$, the global factor $e^{-2\pi i s_0 \theta}$ cancels identically. Splitting $\theta = (x - k)/p$ ($k \in \{0, \dots, p-1\}$, $x \in [0,1)$) and re-indexing $m_\ell \equiv k + u_\ell \pmod p$ ($|u_\ell| \le (p-1)/2$) makes every $H_\ell(x + u_\ell)$ independent of $k$, yielding
+\[
+  \mathcal{I}_p^{(\delta)} = \int_0^1 e^{2\pi i \delta x/p} \!\!\sum_{u_1,u_2,u_3,u_4}\!\! H_1(x+u_1)\overline{H_2(x+u_2)}H_3(x+u_3)\overline{H_4(x+u_4)} \cdot \frac{S_p(u_1,u_2,u_3,u_4;\delta)}{p}\,dx,
+\]
+where $S_p(u;\delta) = \sum_{k=0}^{p-1} \chi_p\!\left(\prod_{\ell=1}^4 (k + u_\ell)\right) e^{-2\pi i \delta k / p}$ and $0 < |\delta| < p$. Consider the polynomial $F(X) = \prod_{\ell=1}^4 (X + u_\ell) \in \mathbb{F}_p[X]$:
+\begin{itemize}
+  \item \textbf{Case 1 ($F$ is not a square in $\mathbb{F}_p[X]$):} Writing $F = G^2 H$ with $H$ squarefree of degree $d_0 \in \{2, 4\}$, the Weil--Perel'muter bound for mixed multiplicative-additive character sums \cite{schmidt1976,iwaniec2004} gives $|S_p(u; \delta)| \le d_0 \sqrt{p} + \deg G \le 4\sqrt{p}$.
+  \item \textbf{Case 2 ($F$ is a square in $\mathbb{F}_p[X]$, i.e., a pairwise matching):} Away from the at most two distinct roots of $F$, $\chi_p(F(k)) = 1$, so $S_p(u; \delta)$ collapses to a geometric series over $\mathbb{Z}/p\mathbb{Z}$ with at most two omitted terms: $|S_p(u; \delta)| = \big|\sum_{k \notin \mathrm{roots}(F)} e^{-2\pi i \delta k/p}\big| \le 2$.
+\end{itemize}
+Thus $|S_p(u; \delta)| \le 4\sqrt{p}$ for \emph{every} tuple $u \in (\mathbb{Z}/p\mathbb{Z})^4$. Since $\sum_{|u| \le (p-1)/2} |H_\ell(x+u)| = O(\log p)$ uniformly in $x$ and $\ell$, we conclude $|\mathcal{I}_p^{(\delta)}| = O(p^{-1/2}\log^4 p)$.
+\end{proof}
+
+\subsection{General Fixed-\texorpdfstring{$t$}{t} Rotated Legendre Surface and Exact \texorpdfstring{$t = 1, 2$}{t = 1, 2} Ceilings}
+
+\begin{theorem}[Exact Fixed-$t$ Deletion Merit Surface for Rotated Legendre Sequences]
+\label{thm:legendre-surface}
+Fix $t \ge 0$, $r \in [0, 1)$, and $0 = \tau_0 \le \tau_1 \le \dots \le \tau_t \le \tau_{t+1} = 1$, partitioning $[r, r+1]$ into $t+1$ disjoint intervals $I_a = [r + \tau_a, r + \tau_{a+1}]$. For any four partition blocks $A, B, C, D \in \{I_0, \dots, I_t\}$, define the exact four-block quadratic-character moment
+\begin{align}
+  \mathcal{M}_4(A, B; C, D) \;=\;& |A||B|\big(\mathbf{1}_{A=C,\, B=D} + \mathbf{1}_{A=D,\, B=C}\big)
+  + \sum_{n \in \mathbb{Z}} |A \cap (n - B)|\,|C \cap (n - D)| \nonumber\\
+  &- 2 \int_{-\infty}^{\infty} (\mathbf{1}_A * \mathbf{1}_B)(u)\,(\mathbf{1}_C * \mathbf{1}_D)(u)\,du.
+  \label{eq:m4-def}
+\end{align}
+Then uniformly across all odd primes $p \to \infty$ (regardless of $p \bmod 4$),
+\begin{equation}
+  f_t(r; \tau_1, \dots, \tau_t) \;:=\; \lim_{p \to \infty} \frac{1}{F_{t\text{-del}}\!\left(\chi_p^{(r)}; \lfloor \tau_1 p \rfloor, \dots, \lfloor \tau_t p \rfloor\right)}
+  \;=\; \sum_{\Delta = -t}^{t} \sum_{\substack{c - a = \Delta \\ c' - a' = \Delta}} \mathcal{M}_4(I_c, I_{a'}; I_a, I_{c'}) - 1.
+  \label{eq:legendre-t-exact}
+\end{equation}
+In particular, for $t = 1$ with $L = [r, r+\tau]$, $R = [r+\tau, r+1]$, $m = \min(\tau, 1-\tau)$, and $S_{AB} = \sum_{n \in \mathbb{Z}} |A \cap (n - B)|^2$, equation~\eqref{eq:legendre-t-exact} simplifies to
+\begin{equation}
+  f_1(r, \tau) \;=\; -\frac{1}{3} + 4m - 12m^2 + \frac{32}{3}m^3 + S_{LL} + S_{RR} + 4 S_{LR}.
+  \label{eq:legendre-exact}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:mixed-weil}, every off-diagonal term ($\Delta \neq \Delta'$) in \eqref{eq:l4-shift-split} vanishes as $O(p^{-1/2}\log^4 p)$, leaving $\frac{1}{p^2}\sum_{\Delta=-t}^{t} \|Q_\Delta\|_{L^2}^2 - 1$. Expanding $\|Q_\Delta\|_{L^2}^2 = \sum_{c-a=c'-a'=\Delta} \frac{1}{2\pi}\int P_c P_{a'} \overline{P_a} \overline{P_{c'}}\,d\theta$ and evaluating each four-block integral via the $\delta = 0$ Gauss-sum DFT expansion of Lemma~\ref{lem:mixed-weil} (following Jedwab--Katz--Schmidt \cite{jedwab2013}), all non-paired tuples obey Weil's $3\sqrt{p}$ bound while the three pairwise matchings minus the $2\times$ overcounted quadruple diagonal give \eqref{eq:m4-def} via Poisson summation and Plancherel's theorem ($\int K_A K_B \overline{K_C} \overline{K_D}\,dw = \int (\mathbf{1}_A * \mathbf{1}_B)(\mathbf{1}_C * \mathbf{1}_D)\,du$). Because $\chi_p(-1)^2 = 1$ on every pairing, the limit is identical for $p \equiv 1$ and $p \equiv 3 \pmod 4$. Setting $t = 1$ gives $f_1 = \mathcal{M}_4(L,L;L,L) + \mathcal{M}_4(R,R;R,R) + 4\mathcal{M}_4(L,R;L,R) - 1$, which simplifies via $\tau^3 + (1-\tau)^3 = 1 - 3m + 3m^2$ to \eqref{eq:legendre-exact}.
+\end{proof}
+
+\begin{theorem}[Exact $12/7$ Single-Deletion Rotated Legendre Ceiling]
+\label{thm:legendre-12-7}
+Over all cyclic shifts $r \in [0, 1)$,
+\begin{equation}
+  \sup_{r \in [0, 1)} \lim_{p \to \infty} \Fdel\!\left(\chi_p^{(r)}\right) = \frac{12}{7} \approx 1.714286,
+\end{equation}
+attained uniquely (modulo $r \mapsto r + \frac{1}{2}$) at $r^\star = \frac{1}{4}$, with worst-case deletions at $\tau^\star \in \{\frac{1}{4}, \frac{3}{4}\}$ (the quadratic-character symmetry origin). At $r = 0$, $\Fdel \to 1$ ($\tau^\star = \frac{1}{2}$).
+\end{theorem}
+
+\begin{proof}
+By reversal and half-period symmetry, take $r \in [0, \frac{1}{4}]$ and $\tau \in [0, \frac{1}{2}]$. At $r = \frac{1}{4}$, \eqref{eq:legendre-exact} splits into two exact cubic chambers:
+\begin{align}
+  f_1\!\left(\tfrac{1}{4}, \tau\right) &= \frac{32}{3}\tau^3 - 4\tau^2 + 2\tau + \frac{1}{6} && \left(0 \le \tau \le \tfrac{1}{4}\right), \\
+  f_1\!\left(\tfrac{1}{4}, \tau\right) &= \frac{32}{3}\tau^3 - 4\tau^2 - 2\tau + \frac{7}{6} && \left(\tfrac{1}{4} \le \tau \le \tfrac{1}{2}\right).
+\end{align}
+Both upper bounds $f_1(\frac{1}{4}, \tau) \le \frac{7}{12}$ are machine-checked in Lean 4 (\texttt{legendre\_t1\_chamberA\_le\_7\_12}, \texttt{legendre\_t1\_chamberB\_le\_7\_12}) via exact algebraic factorizations:
+\begin{align*}
+  \tfrac{7}{12} - f_1(\tfrac{1}{4}, \tau) &= \tfrac{1}{12}(1 - 4\tau)\big(2(4\tau - 1)^2 + 12\tau + 3\big) \ge 0 && (0 \le \tau \le \tfrac{1}{4}), \\
+  \tfrac{7}{12} - f_1(\tfrac{1}{4}, \tau) &= \tfrac{1}{12}(4\tau - 1)\big((1 - 2\tau)(7 + 18\tau) + 4\tau^2\big) \ge 0 && (\tfrac{1}{4} \le \tau \le \tfrac{1}{2}).
+\end{align*}
+For the matching lower bound, write $r = \frac{1}{4} - \delta$ ($\delta \in [0, \frac{1}{4}]$) and evaluate at $\tau = \frac{1}{4} + \delta$: $S_{LL} = 0$, $S_{RR} = (\frac{1}{2} - 2\delta)^2$, $S_{LR} = (\frac{1}{4} + \delta)^2$, giving
+\begin{equation}
+  \max_{\tau \in [0,1]} f_1\!\left(\tfrac{1}{4}-\delta, \tau\right) \;\ge\; f_1\!\left(\tfrac{1}{4}-\delta, \tfrac{1}{4}+\delta\right) \;=\; \frac{7}{12} + 4\delta^2 + \frac{32}{3}\delta^3 \;\ge\; \frac{7}{12},
+\end{equation}
+strictly for all $\delta > 0$ (Lean 4: \texttt{legendre\_t1\_witness\_ge\_7\_12}). Taking reciprocals yields $\frac{12}{7}$ uniquely at $r^\star = \frac{1}{4}$.
+\end{proof}
+
+Surprisingly, under $t = 2$ deletions the adversary does \emph{not} delete the two symmetry origins $(\frac{1}{4}, \frac{3}{4})$ (which leaves $f_2 = \frac{7}{12}$ unchanged!). Instead, the adversary \emph{straddles} a single origin $\tau_c = \frac{1}{2} - r$ to carve out a self-reflective middle block $I_1 = [\frac{1}{2}-h, \frac{1}{2}+h]$, activating the three-block arithmetic-progression term $4\mathcal{M}_4(I_1, I_1; I_0, I_2)$ inside $\|Q_1\|_{L^2}^2$ and yielding a new irrational algebraic ceiling:
+
+\begin{theorem}[Exact Two-Deletion Rotated Legendre Ceiling]
+\label{thm:legendre-t2}
+Over all cyclic shifts $r \in [0, 1)$,
+\begin{equation}
+  \sup_{r \in [0, 1)} \lim_{p \to \infty} F_{2\text{-del}}\!\left(\chi_p^{(r)}\right)
+  \;=\; \frac{326328 - 852\sqrt{71}}{244349} \;\approx\; 1.3061192,
+\end{equation}
+attained uniquely (modulo $r \mapsto r + \frac{1}{2}$) at $r^\star = \frac{1}{4}$, with worst-case deletions straddling the symmetry origin at $(\tau_1^\star, \tau_2^\star) = (\frac{1}{4} - h^\star, \frac{1}{4} + h^\star)$ (or $\frac{3}{4} \pm h^\star$) where $h^\star = \frac{26 - \sqrt{71}}{220} \approx 0.07988114$ and $f_2^\star = 1/F_{2\text{-del}}^\star = \frac{27194 + 71\sqrt{71}}{36300} \approx 0.76562690$ (a $-78.23\%$ collapse from $6$).
+\end{theorem}
+
+\begin{proof}
+\textbf{Global upper bound at $r = \frac{1}{4}$.} By reversal symmetry $(\tau_1, \tau_2) \mapsto (1-\tau_2, 1-\tau_1)$, restrict to $T_{1/2} = \{0 \le \tau_1 \le \tau_2,\; \tau_1 + \tau_2 \le 1\}$. The 40 linear overlap and convolution hyperplanes of \eqref{eq:legendre-t-exact} partition $T_{1/2}$ into exactly 13 convex polygonal chambers on each of which $f_2(\frac{1}{4}; \tau_1, \tau_2)$ is a single exact rational cubic polynomial (\texttt{python/verify\_analytic\_breakthroughs.py}). Using exact rational barycentric Bernstein coefficients (convex-hull property $\max_\Delta Q \le \max_{i+j+k=3} c_{ijk}$), 43 exact rational triangles certify $f_2(\frac{1}{4}; \tau_1, \tau_2) < \frac{7656269}{10^7} < f_2^\star$ everywhere outside two tiny triangles meeting along the symmetry ridge $u = \frac{\tau_1+\tau_2}{2} - \frac{1}{4} = 0$, $h = \frac{\tau_2-\tau_1}{2} \in [0, \frac{1}{12}]$. On those two peak triangles, $f_2$ exhibits a strict V-shaped ridge:
+\[
+  f_2\!\left(\tfrac{1}{4}; \tfrac{1}{4}+u-h, \tfrac{1}{4}+u+h\right) = f_{\mathrm{ridge}}(h) - |u|\,G_{\pm}(u, h),
+\]
+where $G_{\pm}(u, h) = 4 \mp 4h \pm 32h^2 - 28|u| \pm 8h|u| \mp \frac{32}{3}u^2$ has exact rational Bernstein minimum $> 3.0 > 0$ on both peak triangles, reducing the maximum strictly to the ridge $u = 0$: $f_{\mathrm{ridge}}(h) = \frac{440}{3}h^3 - 52h^2 + \frac{11}{2}h + \frac{7}{12}$. Over $\mathbb{Z}[\sqrt{71}]$, $f_2^\star - f_{\mathrm{ridge}}(h)$ obeys the exact double-root factorization (machine-checked in Lean 4: \texttt{legendre\_t2\_ridge\_le\_f2\_star}):
+\[
+  72600\big(f_2^\star - f_{\mathrm{ridge}}(h)\big) = \big(220 h - (26 - \sqrt{71})\big)^2 \big((26 + 2\sqrt{71}) - 220 h\big) \ge 0 \qquad \forall h \in \big[0, \tfrac{1}{12}\big],
+\]
+with unique equality at $h = h^\star$.
+
+\textbf{Matching lower bound for all $r \in [0, \frac{1}{4}]$.} Setting $r = \frac{1}{4} - \delta$ ($\delta \in [0, \frac{1}{4}]$) and evaluating \eqref{eq:legendre-t-exact} at the origin-straddling witness $(\tau_1, \tau_2) = (\frac{1}{4} + \delta - h^\star, \frac{1}{4} + \delta + h^\star)$ yields the exact two-chamber formula:
+\begin{equation}
+  f_2\!\left(\tfrac{1}{4}-\delta; \tfrac{1}{4}+\delta-h^\star, \tfrac{1}{4}+\delta+h^\star\right) - f_2^\star
+  = 4 h^\star(1-8h^\star)\delta + 4(1-2h^\star)\delta^2 + \frac{32}{3}\delta^3 + \frac{1}{6}\max(0, 4\delta + 4h^\star - 1)^3.
+\end{equation}
+In Lean 4 (\texttt{legendre\_t2\_witness\_pos}), we prove in $\mathbb{Z}[\sqrt{71}]$ that the scaled linear, quadratic, and cubic coefficients $72600 \cdot 4h^\star(1-8h^\star) = -1536 + 1176\sqrt{71} > 0$, $72600 \cdot 4(1-2h^\star) = 221760 + 2640\sqrt{71} > 0$, and $774400 > 0$ are all strictly positive, so the witness strictly exceeds $f_2^\star$ for every $\delta > 0$.
+\end{proof}
+
+Empirical tests across primes up to $p = 9973$ confirm both theorems (e.g., $t = 1$ at $p = 3203$: $\Fdel = 1.6987$ vs.\ $12/7 = 1.7143$, Fig.~\ref{fig:legendre}; $t = 2$ at the predicted straddling cut $\frac{1}{4} \pm h^\star$: $F_{2\text{-del}} = 1.2964$ at $p = 3203$ and $1.2914$ at $p = 9973$ vs.\ $1.3061$). Borwein--Choi--Jedwab appended Legendre sequences ($\Fint \to 6.342$) collapse even further under $t=1$, dropping from $\Fint = 6.211$ to $\Fdel = 1.589$ at $p = 1201$ ($n = 1270$, $-74.4\%$).
+
+\begin{figure}[t]
+\centering
+\input{figures/fig1_legendre.tex}
+\caption{\textbf{Exact Rotated Legendre Single-Deletion Theorem.} \emph{Left:} Closed-form inverse deletion merit $f_1(r, \tau)$ (Theorem~\ref{thm:legendre-surface}) vs.\ empirical $p = 3203 \equiv 3 \pmod 4$ measurements across cut fractions $\tau$. \emph{Right:} Comparison of classical intact merit $\Fint(r)$ peaking at $6$ against exact worst-case deletion merit $\Fdel(r)$ collapsing to $\frac{12}{7} \approx 1.7143$ at $r^\star = \frac{1}{4}$.}
+\label{fig:legendre}
+\end{figure}
+
+\section{Fresnel Chirp \texorpdfstring{$t$}{t}-Deletion Laws, \texorpdfstring{$\zeta(5)$}{zeta(5)} Floor, and Diophantine Resonance}
+\label{sec:chirp}
+
+The collapse of rotated Legendre sequences ($6 \to 12/7 \to 1.3061$) and Rudin--Shapiro sequences ($3 \to \approx 1.35$) raises a fundamental question: \emph{which explicit constructions survive single and multi-deletion without catastrophic sidelobe blow-up, and what determines their exact asymptotic merit factor?}
+
+\subsection{Unimodular Linear Chirps: Exact \texorpdfstring{$\sin^2(\pi\tau)$}{sin2(pi tau)} Deletion Law}
+
+Before analyzing binary quantization, consider the unimodular linear Fresnel chirp $z_j^{(n)} = \exp\!\big(i\frac{\pi}{n}(j + \frac{1}{2})^2\big)$ ($0 \le j < n$), whose instantaneous frequency sweeps $[0, 2\pi]$ linearly.
+
+\begin{theorem}[Exact $t$-Deletion Law for Unimodular Linear Fresnel Chirps]
+\label{thm:unimodular-chirp}
+Fix $t \ge 0$ and distinct interior cut fractions $0 < \tau_1 < \dots < \tau_t < 1$. Then
+\begin{equation}
+  \lim_{n \to \infty} \frac{\sqrt{n}}{F_{t\text{-del}}\!\left(z^{(n)}; \lfloor \tau_1 n \rfloor, \dots, \lfloor \tau_t n \rfloor\right)}
+  \;=\; \frac{2}{\pi}\left(1 + 2\sum_{r=1}^{t} \sin^2(\pi \tau_r)\right).
+  \label{eq:unimodular-law}
+\end{equation}
+Consequently, $\lim_{n\to\infty} F_{\mathrm{int}}(z^{(n)})/\sqrt{n} = \frac{\pi}{2}$ and $\lim_{n\to\infty} F_{t\text{-del}}(z^{(n)})/\sqrt{n} = \frac{\pi}{2(2t+1)} \to \infty$ (attained as distinct cuts cluster near $\tau_r \to \frac{1}{2}$).
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+For the intact sequence, each lag-$k$ correlation $C_k(z^{(n)})$ is a pure geometric series of modulus $|\sin(\pi k^2/n)| / \sin(\pi k/n)$. By $k \leftrightarrow n-k$ symmetry,
+\[
+  \frac{2 E(z^{(n)})}{n^2} = \frac{2}{n^2}\sum_{k=1}^{n-1} \frac{\sin^2(\pi k^2/n)}{\sin^2(\pi k/n)}
+  \sim \frac{4}{\sqrt{n}} \int_0^\infty \frac{\sin^2(\pi x^2)}{(\pi x)^2}\,dx = \frac{2}{\pi\sqrt{n}},
+\]
+where the Fresnel integral evaluates to $\frac{1}{2\pi}$ via integration by parts. Under $t$ deletions, $b(e^{i\theta}) = \sum_{a=0}^t e^{-i a \theta} P_a(e^{i\theta})$ has flat modulus $|b(e^{i\theta})|^2 = n + O(\sqrt{n})$ away from the $O(n^{-1/2})$-wide Fresnel Gibbs transitions at $\theta = 0, 2\pi$ and each cut $\theta_r = 2\pi\tau_r$. Across $\theta_r$, the spectrum jumps from $e^{-i(r-1)\theta_r}$ to $e^{-i r \theta_r}$, a complex step of squared magnitude $|e^{-i\theta_r} - 1|^2 = 4\sin^2(\pi\tau_r)$, adding an independent local $L^4$ ripple of exact weight $\frac{4\sin^2(\pi\tau_r)}{\pi\sqrt{n}}$ and yielding \eqref{eq:unimodular-law}.
+\end{proof}
+
+At $n = 32{,}000$, numerical evaluation confirms \eqref{eq:unimodular-law} to within $\le 0.0021$ across intact ($0.63660$ vs.\ $\frac{2}{\pi} = 0.63662$), $t=1$ ($\tau=\frac{1}{4}$: $1.2734$ vs.\ $\frac{4}{\pi}$; $\tau=\frac{1}{2}$: $1.9100$ vs.\ $\frac{6}{\pi}$), and $t=2$ ($\tau=(\frac{1}{3},\frac{2}{3})$: $2.5471$ vs.\ $2.5465$; $\tau=(0.45,0.55)$: $3.1187$ vs.\ $3.1208$).
+
+\subsection{Quantized Linear Fresnel Binary Chirps: \texorpdfstring{$\zeta(5)$}{zeta(5)} Floor and Diophantine Resonance}
+
+Now quantize the real half-band linear chirp ($\omega \in [0, \pi]$) to $\{\pm 1\}^n$:
+\begin{equation}
+  s_j^{(n,\phi)} = \operatorname{sgn}\!\left(\cos\!\left(\frac{\pi}{2n}\left(j + \tfrac{1}{2}\right)^2 + \phi\right)\right), \qquad 0 \le j < n.
+  \label{eq:fresnel-chirp}
+\end{equation}
+Expanding the square wave into odd Fourier harmonics $s_j^{(n,\phi)} = \sum_{m \in 2\mathbb{Z}+1} c_m \exp\!\big(im\frac{\pi}{2n}(j+\frac{1}{2})^2 + im\phi\big)$ with $c_m = \frac{2}{\pi}\frac{(-1)^{(|m|-1)/2}}{|m|}$, let $s^{(n,\phi;M)}$ denote its $M$-harmonic band-limited truncation ($|m| \le M$, odd) and $b^{(M)}(e^{-i\pi u}) = \sum_{a=0}^t e^{+i a \pi u} P_a^{(M)}(e^{-i\pi u})$ its $t$-deletion DFT at $\theta = \pi u \in (0, \pi)$.
+
+\begin{theorem}[$M$-Harmonic Band-Limited Fresnel Chirp Limit and Universal $\zeta(5)$ Floor]
+\label{thm:bandlimited-chirp}
+Fix an odd cutoff $M \ge 1$, phase $\phi \in [0, 2\pi)$, and $t \ge 0$ cut fractions $0 \le \tau_1 \le \dots \le \tau_t \le 1$.
+\begin{enumerate}
+  \item {\normalfont\bfseries Exact Harmonic-Fold Anatomy:} At every frequency $u \in (0, 1)$, each odd harmonic $|m| = K \le M$ produces exactly $K$ stationary-phase branches $b = (m, q)$ with stationary times $t_b(u) = (u + 2q)/m \in (0, 1)$, amplitudes $A_b = c_m \sqrt{2/K}\,\exp\!\big(i\frac{\pi}{4}\operatorname{sgn}(m) + im\phi\big)$, and phases $\psi_b(u) = -\frac{\pi n}{2m}(u + 2q)^2$. Their $L^2$ powers sum to $\sum_{|m|\le M} \frac{8}{\pi^2 m^2} \to 1$.
+  \item {\normalfont\bfseries Deletion-Invariant Incoherent Floor:} By stationary phase on finitely many branches,
+  \begin{equation}
+    \frac{\|b^{(M)}\|_{L^4}^4}{n^2} = 2\left(\sum_{\substack{1 \le K \le M \\ K\text{ odd}}} \frac{8}{\pi^2 K^2}\right)^{\!2}
+    - \sum_{\substack{1 \le K \le M \\ K\text{ odd}}} \frac{64}{\pi^4 K^5}
+    + \Delta_{\mathrm{coh}}^{(M)}(n, \phi; \tau_1, \dots, \tau_t) + O_M\!\left(n^{-1/2}\log n\right).
+    \label{eq:bandlimited-l4}
+  \end{equation}
+  As $M \to \infty$, the incoherent part of $1/F$ converges monotonically to the universal $\zeta(5)$ constant
+  \begin{equation}
+    \frac{1}{F_{\mathrm{incoh}}} \;=\; 1 - \frac{62}{\pi^4}\zeta(5) \;\approx\; 0.34000492 \qquad \big(F_{\mathrm{incoh}} \approx 2.941134\big),
+    \label{eq:zeta5-floor}
+  \end{equation}
+  which is {\normalfont\bfseries completely invariant under arbitrary fixed-$t$ deletions}.
+  \item {\normalfont\bfseries Exact Diophantine Coherent Resonance:} The sole deletion-sensitive and phase-sensitive term $\Delta_{\mathrm{coh}}^{(M)}$ arises from non-paired quadruples $(b_1, b_2; b_3, b_4)$ satisfying the exact Diophantine cancellation system
+  \begin{equation}
+    \frac{1}{m_1} + \frac{1}{m_2} = \frac{1}{m_3} + \frac{1}{m_4}, \qquad \frac{q_1}{m_1} + \frac{q_2}{m_2} = \frac{q_3}{m_3} + \frac{q_4}{m_4}.
+    \label{eq:diophantine-res}
+  \end{equation}
+  Its dominant family is $((+1, 0), (-3, -1); (+3, 0), (+3, 1))$, contributing an exact intact resonance
+  \begin{equation}
+    \Delta_{\mathrm{coh}}^{(1,3)}(n, \phi) = \frac{512}{81\sqrt{3}\,\pi^4} \sin\!\left(8\phi - \frac{4\pi n}{3}\right) \approx 0.037465 \sin\!\left(8\phi - \frac{4\pi n}{3}\right),
+    \label{eq:1333-resonance}
+  \end{equation}
+  which under $t$ deletions acquires the piecewise-linear phase twist $\int_0^1 \exp\!\big(i\pi u \sum_{r=1}^t D(u, \tau_r)\big)\,du$, with $D(u, \tau) = \mathbf{1}_{u>\tau} + \mathbf{1}_{(2-u)/3>\tau} - \mathbf{1}_{u/3>\tau} - \mathbf{1}_{(2+u)/3>\tau} \in \{-1, 0, 1\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Hard-Clipped Binary Fresnel Chirps Through $n = 262{,}144$ and Analytic Hierarchy Inversion]
+\label{prop:fresnel}
+Although passing from Theorem~\ref{thm:bandlimited-chirp} to the discontinuous hard-clipped binary chirp \eqref{eq:fresnel-chirp} requires interchanging $M \to \infty$ and $n \to \infty$ (supported by uniform $O(1/M^2)$ tail decay $\|R_{>M}\|_{L^4}^4/n^2 \in \{0.0193, 0.0050, 0.00127, 0.00032\}$ at $M = 3, 7, 15, 31$, invariant across $n = 16{,}384$ and $65{,}536$), the $M \to \infty$ limit of \eqref{eq:bandlimited-l4}--\eqref{eq:1333-resonance} matches hard-clipped binary chirps quantitatively through $n = 262{,}144$:
+\begin{enumerate}
+  \item {\normalfont\bfseries Predicted $n \bmod 3$ Periodicity and 4-Digit Accuracy:} At $n = 65{,}535, 65{,}536, 65{,}537$ ($\phi = 0$), empirical $1/\Fint$ jumps between $0.3504$, $0.3711$, and $0.3100$, matching the $|m| \le 15$ Diophantine sum within $\le 0.0036$. At $n = 262{,}144$, intact and single-deletion $1/\Fdel(\phi, \tau)$ match Theorem~\ref{thm:bandlimited-chirp} across all $\phi \in \{0, \frac{\pi}{16}, \frac{\pi}{8}, \frac{3\pi}{16}\}$ and $\tau \in \{\frac{1}{4}, \frac{1}{2}, \frac{3}{4}, \frac{13}{16}\}$ with max error $\le 0.0032$.
+  \item {\normalfont\bfseries True Asymptotic Ratio $< 1$ and Explicit Analytic $\Fdel > 3.00$:} Because deleting at $\tau \approx \frac{3}{4}$ twists the destructive $(1,-3;3,3)$ phase interference, optimal-phase $\Fdel/\Fint$ approaches $\approx 0.920$ rather than $1.000$ (correcting naive small-$n$ extrapolation). At the minimax optimal phase $\phi^\star \approx 21.09^\circ$ ($n \equiv 1 \pmod 3$), the theory predicts asymptotic $\Fint = 3.277$ and $\Fdel^\star = \mathbf{3.0066} > 3.00$ (empirically $\Fdel = 2.994$ across 15 cuts at $n = 65{,}536$, and $3.015$ at $n = 64{,}000, \phi = 20^\circ$).
+  \item {\normalfont\bfseries Universal Multi-Deletion Floor ($>2\times$ Legendre):} Summing all coherent quadruple weights through $|m| \le 31$ gives $B_{\mathrm{coh}} = 0.0520$, bounding $F_{t\text{-del}} \ge (0.3400 + 0.0520)^{-1} \approx \mathbf{2.55}$ uniformly for all fixed $t \ge 1$ and all phases $\phi$ (empirically $F_{2\text{-del}} \approx 2.71\text{--}2.74$ at $n = 3200\text{--}6400$, more than $2\times$ our exact $t = 2$ Rotated Legendre ceiling $1.3061$).
+\end{enumerate}
+\end{proposition}
+
+\paragraph{Universal Monotone Run-Length Law ($\ell_{\max}(n) \approx \sqrt{2n}$).}
+Setting $\phi = -\pi/2$ in \eqref{eq:fresnel-chirp} yields $\operatorname{sgn}(\sin(\frac{\pi}{2n} j^2))$, whose initial DC half-period spans $\frac{\pi}{2n} j^2 \in [0, \pi]$, producing a single dominant monotone run of length $\ell_{\max}(n) = \sqrt{2n} \approx 1.4142\sqrt{n}$ tapering monotonically through period-4, period-2, and Nyquist $1010\dots$ oscillations. Strikingly, every exact optimum ($n = 20..47$, mean $\ell_{\max}/\sqrt{n} = 1.33$), standing arena leader ($n = 48..80$), and blind GPU discovery ($n = 100..200$) spontaneously exhibits this exact Nyquist-to-DC chirp anatomy (Fig.~\ref{fig:inversion-runs}).
+
+\begin{figure}[t]
+\centering
+\input{figures/fig2_inversion_runs.tex}
+\caption{\textbf{Analytic Hierarchy Inversion and Chirp Run-Length Law.} \emph{Left:} Under deletion, rotated Legendre sequences collapse to exact ceilings $\frac{12}{7}$ ($t=1$) and $1.3061$ ($t=2$), while quantized Fresnel chirps approach the universal $\zeta(5)$ floor $2.941$ (breaking $3.007$ at optimal phase $\phi^\star$) and our blind GPU solver reaches $\Fdel = 3.0188$ at $n = 200$. \emph{Right:} Longest monotone run $\ell_{\max}(n)$ across exact optima, standing leaders, and beyond-Arena discoveries tracks the Fresnel first half-period $\sqrt{2n}$.}
+\label{fig:inversion-runs}
+\end{figure}
+
+\section{Exact Optimality Frontier Through \texorpdfstring{$n = 47$}{n = 47}}
+\label{sec:exact}
+
+\subsection{Why Classic Mertens Branch-and-Bound Weakens Under Deletion}
+
+In classical LABS, outside-in Mertens branch-and-bound prunes exponentially, reducing complexity from $O(2^n)$ to $O(1.73^n)$ \cite{mertens1996,packebusch2016}. Under single deletion, however, $\Edel^\star(n)$ is roughly $3\times$ larger than classical $E_{\mathrm{LABS}}^\star(n-1)$ (e.g., $\Edel^\star(40) = 299$ vs.\ $E_{\mathrm{LABS}}^\star(39) = 99$). Even taking the maximum Mertens lower bound across all $2d + 1$ deletion templates of a depth-$d$ outside-in prefix (formalized via \texttt{multi\_del\_prune\_sound}) yields only $2.8\times\text{--}2.9\times$ leaf reduction at $n = 22, 24$ (and $< 0.1\%$ outer-tree pruning at $d_{\mathrm{outer}} = 10$ for $n = 44..47$), because Mertens lag bounds only exceed $U \approx 300\text{--}411$ once $2d \ge 0.65n$.
+
+\subsection{Zero-Spill SWAR + Hardware \texorpdfstring{\texttt{dp4a} \texttt{sm\_89}}{dp4a sm89} Proof Engine}
+
+To overcome shallow outer pruning, we engineered a hybrid CPU/GPU exact proof engine (\texttt{p102\_\allowbreak gpu\_\allowbreak exact\_\allowbreak v2.cu} and host driver \texttt{.cpp}) executing on a single NVIDIA RTX 4070 Ti SUPER (\texttt{sm\_89}, $< 8\text{ MiB}$ VRAM), compiled deterministically via Ollama NVRTC 13.0 without \texttt{--use\_\allowbreak fast\_\allowbreak math}:
+\begin{enumerate}
+  \item \textbf{Exact $|G|=4$ Canonical Outside-In Partition:} Fix $s_0 = +1$ (complementation) and expand outer bit pairs $(s_d, s_{n-1-d})$ for $d = 1..d_{\mathrm{outer}}-1$ under Lean-proved Multi-Deletion Mertens pruning. Branches breaking reversal symmetry (\texttt{sym\_state = 1}) carry exact multiplicity $2$ with zero symmetry checks on GPU; rare self-symmetric prefixes (\texttt{sym\_state = 0}) execute an exact \texttt{\_\_brevll} canonical tie-break only on hits ($\Edel \le U$).
+  \item \textbf{Bias-$+64$ SWAR Packing \& Hardware \texttt{dp4a}:} For all $n \le 58$, every lag autocorrelation satisfies $|C_k(b_0)| \le 57$, so $B_k = C_k + 64 \in [7, 121]$ packs four lags per \texttt{uint32\_t} register with provably zero cross-byte carries or borrows under 32-bit \texttt{IADD3}. Expanding 4-bit Gray neighbor masks via \texttt{(nib * 0x00204081U) \& 0x01010101U} and accumulating exact $\Delta E_0$ (Theorem~\ref{thm:mod4-kernel}) via 1-cycle PTX \texttt{dp4a.u32.u32} cuts lag register usage $4\times$ (\texttt{0 B} local spills across all $n \le 47$).
+  \item \textbf{Warp-Uniform Mask Table \& 50\%-Step Odd Unrolling:} Because every thread executes identical Gray bit position $j = d_{\mathrm{outer}} - 1 + \operatorname{tz}(\mathrm{step})$, we broadcast precomputed 4-lane masks from \texttt{\_\_shared\_\_} memory conflict-free and specialize the $50\%$ odd steps ($\mathrm{step} \& 1$, compile-time constant $J_0 = d_{\mathrm{outer}} - 1$) with loop-invariant left masks hoisted outside the $2^{16}$-step walk.
+  \item \textbf{Cryptographic Outer-Shard Ledgers:} Outer tasks are dispatched in resumable fixed-size shards, each logging an inline FIPS-180-4 SHA-256 digest of its \texttt{uint64\_t[]} task buffer, exact hit count, and every hit witness. Every GPU hit is re-verified from scratch on CPU before output.
+\end{enumerate}
+
+\subsection{Certified Global Optima (\texorpdfstring{$n = 40..47$}{n = 40..47}) and Multi-Layer Independent Audit}
+
+Table~\ref{tab:exact40-47} reports all eight newly proved global optima, extending the known exact Deletion-LABS frontier $256\times$ beyond $n = 39$. Remarkably, every standing MinMax Arena record on $n = 40..47$ is confirmed globally optimal, and the unique $n = 45$ optimal orbit is an exact 1-bit prefix extension of $n = 44$ Orbit~2 (prepending a single \texttt{1}), confirming the dimensional-cascade structure of optimal basins.
+
+\begin{table}[t]
+\centering
+\caption{Newly certified exact global optima for Deletion-LABS ($n = 40..47$) on RTX 4070 Ti SUPER (\texttt{sm\_89}, \texttt{v2.2} SWAR+\texttt{dp4a}, \texttt{0 B} spills, \texttt{0} mismatches across $1{,}192/1{,}192$ audited SHA-256 shards).}
+\label{tab:exact40-47}
+\resizebox{\textwidth}{!}{%
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}crrccrrcl@{}}
+\toprule
+$n$ & $\Edel^\star$ & $\Fdel^\star$ & $\#(x_0{=}1)$ & Orb. & GPU (s) & Gseq/s & Cliff & Canonical Witness(es) \\
+\midrule
+40 & 299 & 2.5435 & 2 & 1 & 3.10 & 177.3 & $+88$ & \texttt{1111111111000011110010101011001100110101} \\
+41 & 316 & 2.5316 & 2 & 1 & 9.77 & 112.6 & $+84$ & \texttt{11111111100001111001010101100011001100101} \\
+42 & 320 & 2.6266 & 2 & 1 & 18.34 & 119.9 & $+84$ & \texttt{101010100000010000111100001001111001100110} \\
+43 & 349 & 2.5272 & 4 & 2 & 39.43 & 111.6 & $+48$ & \texttt{1011010000010111111101011110001110011001101} \\
+   &     &        &   &   &       &       & $+56$ & \texttt{1010111111111000001110100111001100101100101} \\
+44 & 361 & 2.5609 & 4 & 2 & 80.29 & 109.6 & $+100$ & \texttt{10101000101111000001101101111110111100111001} \\
+   &     &        &   &   &       &       & $+84$ & \texttt{10011100111010101000000000111100001011001001} \\
+45 & 374 & 2.5882 & 2 & 1 & 154.84 & 113.6 & $+60$ & \texttt{110011100111010101000000000111100001011001001} \\
+46 & 394 & 2.5698 & 2 & 1 & 193.15 & 182.2 & $+72$ & \texttt{1010100011001110011111101111110000011011011010} \\
+47 & 411 & 2.5742 & 2 & 1 & 369.87 & 190.3 & $+32$ & \texttt{10101011100111001100000010000001111100100100101} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Multi-Layer Independent Verification.} Every entry in Table~\ref{tab:exact40-47} passed four independent checks:
+(i) exact $100\%$ space coverage (\texttt{bound = 999999}) returning $2^{n-1}$ exact integer hits for $n = 14..18$ ($8192$ through $131072$);
+(ii) $100\%$ score and optimal-count parity against the $n = 4..39$ baseline table ($n = 19, 20, 26, 32, 36, 39$) and cross-engine parity against our unoptimized \texttt{v1} kernel on $n = 40..42$ plus \texttt{--resume} idempotency;
+(iii) zero-shared-code C++20 shard auditing (\texttt{cpp/independent\_shard\_auditor.cpp}, plain \texttt{std::popcount}) independently re-enumerating outer tasks, confirming $1{,}192/1{,}192$ shard SHA-256 matches, and replaying $4{,}194{,}304$ random inner leaves on CPU with $0$ unrecorded hits; and
+(iv) pure-Python arbitrary-precision verification (\texttt{python/verify\_phase2\_all.py}) confirming all $36/36$ baselines, all $10$ unique optimal orbits for $n = 40..47$, and $4/4$ negative controls (including all $435$ single-bit corruptions strictly raising $\Edel$).
+
+\section{Large-Length GPU Discovery (\texorpdfstring{$n = 53..200$}{n = 53..200}) and Crossing \texorpdfstring{$\Fdel > 3.00$}{Fdel > 3.00}}
+\label{sec:discovery}
+
+The deep 1-flip cliffs in Table~\ref{tab:exact40-47} ($+32$ to $+100$, widening to $+252$ at $n = 200$) explain why naive local search stalls rapidly on Deletion-LABS. To map the high-merit frontier beyond exact enumeration, we built a block-per-replica \texttt{sm\_89} GPU solver (\texttt{cuda/p102\_gpu\_pt.cu}, $< 12\text{ MiB}$ VRAM) where each thread $p < n$ owns deletion $p$ and its autocorrelation vector $C_p[1..n-2]$ (resident in \texttt{\_\_shared\_\_} for $n \le 128$ and in the $48\text{ MiB}$ L2 cache for $128 < n \le 256$). Evaluating any 1-bit flip across all $n$ deletions simultaneously executes in $O(n)$ parallel operations ($35\text{--}61\text{ Mmoves/s}$).
+
+Our solver combines three mechanisms:
+(1) \emph{$L_4$-smoothed minimax guidance} minimizing $(1 - \lambda)\Edel(s) + \lambda \big(\frac{1}{n}\sum_p E_p^4\big)^{1/4}$ across walkers ($\lambda \in [0.10, 0.90]$) to break flat $\max_p$ plateaus while keeping aspiration strictly on exact integer $\Edel$;
+(2) \emph{deep full-neighborhood steepest-descent Tabu search} ($75\%$ of blocks, $3{,}000\text{--}4{,}000$ uninterrupted steps per epoch, inspired by \cite{boskovic2017}) coupled with non-local \emph{Delete-and-Reinsert (bit-slide)} and subsegment-reversal cliff-jumping moves; and
+(3) \emph{geometric Parallel Tempering} ($25\%$ of blocks) feeding fresh basins via memetic 2-point crossover.
+
+\paragraph{Audit of Standing $n = 53..80$ Records.} Fitting $\Fdel(n) \approx 0.578 + 0.531\ln n$ over $n = 32..80$ identified the nine largest negative-residual dip instances ($n \in \{53, 59, 62, 63, 64, 71, 74, 77, 80\}$). Running $> 1.6 \times 10^{10}$ exact GPU moves across both cascade-seeded and blind passes rediscovered the standing $n = 53$ record ($\Edel = 514$) blind in $5.4\text{ s}$ and produced $0/9$ strict improvements, corroborating that standing $n = 53..80$ leaders occupy deeply isolated basins.
+
+\paragraph{New Beyond-Arena Benchmarks ($n = 100..200$).} Running $100\%$ blind from scratch on $n \in \{100, 128, 150, 200\}$ yields the first high-merit Deletion-LABS benchmarks beyond $n = 80$ (Table~\ref{tab:beyond}), breaking the $\Fdel > 3.00$ milestone at $n = 200$ ($\Edel = 6559$, $\Fdel = 3.0188$, $\Fint = 4.7393$, $+252$ 1-flip cliff). Every sequence was independently re-verified in exact \texttt{int64} arithmetic with exact mod-4 parity. Visually, the $n = 200$ sequence (Fig.~\ref{fig:n200-stripe}) is a textbook quantized Nyquist-to-DC linear chirp terminating in $19$ consecutive \texttt{1}s ($0.950\sqrt{2n}$).
+
+\begin{table}[t]
+\centering
+\caption{Independently verified blind-discovery benchmarks beyond MinMax Arena ($n = 100..200$).}
+\label{tab:beyond}
+\small
+\begin{tabular}{@{}rrrrrrrc@{}}
+\toprule
+$n$ & $\Edel$ & $\Fdel$ & $\Fint$ & Avg.\ $E(s^{(-p)})$ & 1-Flip Cliff & $\ell_{\max}$ & $\ell_{\max}/\sqrt{2n}$ \\
+\midrule
+100 & 1769 & 2.7702 & 4.7259 & 1496.08 & $+164$ & 8* & 0.566* \\
+128 & 2819 & 2.8608 & 4.1374 & 2444.34 & $+140$ & 15 & 0.938 \\
+150 & 3750 & 2.9601 & 4.3420 & 3253.47 & $+172$ & 16 & 0.924 \\
+\textbf{200} & \textbf{6559} & \textbf{3.0188} & \textbf{4.7393} & \textbf{5551.92} & $\mathbf{+252}$ & \textbf{19} & \textbf{0.950} \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{\linewidth}{\centering\footnotesize * At $n = 100$, the DC run is notched by a single interior \texttt{1} (\texttt{00000000100000000}, span 17 $= 1.20\sqrt{2n}$).}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.072cm, y=0.55cm]
+  % Exact 200-bit F_del = 3.0188 sequence rendered directly as a vector binary barcode
+  \foreach \b [count=\i from 0] in {
+    1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,0,1,0,1,0,1,0,1,1,0,1,0,1,1,0,1,0,1,1,0,1,0,1,1,
+    0,1,0,0,1,0,0,1,0,1,1,0,1,0,0,1,0,0,1,1,0,1,0,0,1,1,0,1,1,0,1,1,0,0,1,1,0,1,1,0,
+    0,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,1,0,0,1,0,0,0,1,1,1,0,0,0,1,
+    1,0,0,1,1,1,1,0,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,0,1,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,
+    0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+  } {
+    \ifnum\b=1
+      \fill[blue!70!black] (\i, 0) rectangle (\i+1, 1);
+    \else
+      \fill[gray!18] (\i, 0) rectangle (\i+1, 1);
+    \fi
+  }
+  \draw[black!70, thin] (0,0) rectangle (200,1);
+  \node[font=\scriptsize, anchor=north west] at (0,-0.15) {Nyquist $\omega \approx \pi$ (101010\dots)};
+  \node[font=\scriptsize, anchor=north] at (95,-0.15) {Half-Nyquist (11001100\dots)};
+  \node[font=\scriptsize, anchor=north east] at (200,-0.15) {DC half-period ($19\times 1 \approx 0.95\sqrt{2n}$)};
+\end{tikzpicture}
+\caption{\textbf{Barcode Anatomy of Our $n = 200$ Sequence ($\Edel = 6559$, $\Fdel = 3.0188$).} Dark bars denote $+1$, light bars denote $-1$. Blind GPU optimization spontaneously recovers a clean Nyquist-to-DC quantized linear chirp.}
+\label{fig:n200-stripe}
+\end{figure}
+
+\section{Open Problems and Conclusion}
+\label{sec:conclusion}
+
+We have established a formal, analytic, and computational foundation for deletion-robust low-autocorrelation binary sequences, proving that deletions halve the classical symmetry group, cap rotated Legendre sequences at the exact ceilings $\frac{12}{7} \approx 1.7143$ ($t=1$) and $(326328 - 852\sqrt{71})/244349 \approx 1.3061$ ($t=2$), invert the analytic hierarchy in favor of Fresnel chirps governed by the universal $\zeta(5)$ floor $2.9411$ and Diophantine $(1,-3;3,3)$ resonance, and push exact global optimality through $n = 47$ alongside the verified $n = 200$ sequence at $\Fdel = 3.0188$. Three compelling open problems remain:
+\begin{enumerate}
+  \item \textbf{Asymptotic Deletion Merit Constant:} Does $\lim_{n\to\infty} \Fdel^\star(n)$ exist, and does it strictly exceed the optimal-phase quantized Fresnel binary chirp limit ($\approx 3.007$) or match Golay's conjectured classical ceiling?
+  \item \textbf{Uniform $M \to \infty$ Limit Interchange for Hard Clipping:} Prove rigorously that $\|B - B^{(M)}\|_{L^4}^4 / n^2 \to 0$ uniformly in $n$ as $M \to \infty$ for the discontinuous nonlinearity $\operatorname{sgn}(\cos \theta)$ (empirically $O(1/M^2)$ uniformly in $n$), upgrading Proposition~\ref{prop:fresnel} to an unconditional theorem for binary chirps.
+  \item \textbf{Large-$t$ Rotated Legendre Scaling:} Using Theorem~\ref{thm:legendre-surface}, determine the asymptotic decay rate of $\sup_r \lim_{p\to\infty} F_{t\text{-del}}(\chi_p^{(r)})$ as $t \to \infty$ beyond our exact $t = 1$ ($12/7$) and $t = 2$ ($1.3061$) ceilings.
+\end{enumerate}
+
+\paragraph{Reproducibility \& AI Assistance Disclosure.} All Lean 4 proofs, SymPy verification scripts, CUDA/C++ exact and heuristic solvers, cryptographic shard ledgers ($n = 40..47$), and independent verifiers are archived in our standalone open-science repository (\texttt{deletion-labs-frontier}, code under MIT, data/witnesses under CC0-1.0, manuscript under CC-BY-4.0). Development used \textbf{Gemini 4 Neon xHigh} assistance; all mathematical derivations, Lean 4 certificates, verification scripts, and empirical results were human-verified and machine-checked.
+
+\begin{thebibliography}{11}
+\bibitem{golay1977}
+M.~J.~E. Golay, ``Sieves for low autocorrelation binary sequences,'' \emph{IEEE Trans.\ Inf.\ Theory}, vol.~23, no.~1, pp.~43--51, 1977.
+
+\bibitem{schmidt1976}
+W.~M. Schmidt, \emph{Equations over Finite Fields: An Elementary Approach}, Lecture Notes in Mathematics, vol.~536, Springer, 1976.
+
+\bibitem{iwaniec2004}
+H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications, vol.~53, American Mathematical Society, 2004.
+
+\bibitem{golay1983}
+M.~J.~E. Golay, ``The merit factor of Legendre sequences,'' \emph{IEEE Trans.\ Inf.\ Theory}, vol.~29, no.~6, pp.~934--936, 1983.
+
+\bibitem{hoholdt1988}
+T.~H{\o}holdt and H.~E. Jensen, ``Determination of the merit factor of Legendre sequences,'' \emph{IEEE Trans.\ Inf.\ Theory}, vol.~34, no.~1, pp.~161--164, 1988.
+
+\bibitem{mertens1996}
+S.~Mertens, ``Exhaustive search for low-autocorrelation binary sequences,'' \emph{J.\ Phys.\ A: Math.\ Gen.}, vol.~29, no.~18, pp.~L473--L481, 1996.
+
+\bibitem{borwein2004}
+P.~Borwein, K.-K.~S. Choi, and J.~Jedwab, ``Binary sequences with merit factor greater than $6.34$,'' \emph{IEEE Trans.\ Inf.\ Theory}, vol.~50, no.~12, pp.~3234--3249, 2004.
+
+\bibitem{jedwab2013}
+J.~Jedwab, D.~J. Katz, and K.-U. Schmidt, ``Littlewood polynomials with small $L^4$ norm,'' \emph{Adv.\ Math.}, vol.~241, pp.~127--136, 2013.
+
+\bibitem{packebusch2016}
+T.~Packebusch and S.~Mertens, ``Low autocorrelation binary sequences,'' \emph{J.\ Phys.\ A: Math.\ Theor.}, vol.~49, no.~16, 165001, 2016.
+
+\bibitem{boskovic2017}
+B.~Bo\v{s}kovi\'{c}, J.~Brest, and W.~U\v{s}aj, ``Low-autocorrelation binary sequences: On improved merit factors and runtime predictions to achieve them,'' \emph{Appl.\ Soft Comput.}, vol.~56, pp.~262--285, 2017.
+
+\bibitem{minmaxarena2026}
+{\raggedright MinMax Arena, ``P102: Low autocorrelation after one deletion (\texttt{single-\allowbreak deletion-\allowbreak autocorrelation}),'' benchmark catalog and exact $n = 4..39$ baseline table, \href{https://minmaxarena.com/en/problems/single-deletion-autocorrelation}{\texttt{minmaxarena.com/\allowbreak en/problems/\allowbreak single-deletion-autocorrelation}}, accessed Dec.\ 14, 2026.\par}
+\end{thebibliography}
+
+\appendix
+\section{Verified Sequences Beyond MinMax Arena (\texorpdfstring{$n = 100..200$}{n = 100..200})}
+\label{app:beyond}
+\begin{itemize}
+  \item $n = 100$ ($\Edel = 1769$, $\Fdel = 2.7702$, $\Fint = 4.7259$):\\
+  \texttt{\footnotesize 10110101101001010101011101010000000010000000011111\\
+  11000010011001001101100000111001100111000011100011}
+  \item $n = 128$ ($\Edel = 2819$, $\Fdel = 2.8608$, $\Fint = 4.1374$):\\
+  \texttt{\footnotesize 1010101010101101011010100101101101001001101101100100110011001100\\
+  1100011100111000111000011110000111100000001111111000000000000000}
+  \item $n = 150$ ($\Edel = 3750$, $\Fdel = 2.9601$, $\Fint = 4.3420$):\\
+  \texttt{\footnotesize 101010101010101001010101101011010010110110110110100110010011011001100110011\\
+  001100011000111000110001111000011110000111111000000111111110000000000000000}
+  \item $n = 200$ ($\Edel = 6559$, $\Fdel = 3.0188$, $\Fint = 4.7393$):\\
+  \texttt{\footnotesize 101010101010101001010101101011010110101101001001011010010011010011011011001\\
+  101100100110011001100110011001110010001110001100111100001110001110000111110\\
+  00011110000000011111111000000001111111111111111111}
+\end{itemize}
+
+\section{Cryptographic Outer-Shard Ledger Digests (\texorpdfstring{$n = 40..47$}{n = 40..47})}
+\label{app:sha}
+Each exact proof run emits a deterministic LF-normalized JSONL ledger recording the FIPS-180-4 SHA-256 digest of every outer-task shard buffer, independently audited with $0$ errors via \texttt{cpp/independent\_shard\_auditor.cpp}:
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}cccl@{}}
+\toprule
+$n$ & $\Edel^\star$ & Shards & Ledger File SHA-256 (LF) \\
+\midrule
+40 & 299 & 33 & \texttt{c31f28c284a44bc68d72d982fcdb75fbbf675db3eee9be5a1047292771541eba} \\
+41 & 316 & 33 & \texttt{abb8f2e19b1f545abb0b3d83e1022f624f82c4264557f0783adcb0db1a30a5d6} \\
+42 & 320 & 33 & \texttt{5ce4eec86839fc9a130098cbb8dd60dad315bfa82bbef2e5717e273e61cb3a5b} \\
+43 & 349 & 65 & \texttt{ca9db8a62d1c76f5bfe962d5264e6e7b8b82f95e503a96dc01ab9057c9a1a1f0} \\
+44 & 361 & 129 & \texttt{454fda3f4183739a3e04ed6b4eaca7e558a9ea649c336c8bb82470376191cd93} \\
+45 & 374 & 129 & \texttt{c1f7e5736943ce4ac0fa41d1743ca107bdb36b65e38b987a96c0fedbc19680a3} \\
+46 & 394 & 257 & \texttt{f3d44a9fe3ec904579f9d71edab69b06c8db65cf80f778c9fd6b192ef6d52d1e} \\
+47 & 411 & 513 & \texttt{a08f2282b1a2b650bc5053b1ba1f1243cc9eb38e63d6b877527bc155f2aef11d} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

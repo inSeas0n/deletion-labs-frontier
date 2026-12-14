@@ -1,0 +1,81 @@
+{
+  "generated_at": "2026-12-14",
+  "problem": "P102 (single-deletion-autocorrelation)",
+  "network_posts_made": 0,
+  "lean_theorems_verified": {
+    "file": "lean/DeletionLabs.lean",
+    "lean_version": "4.36.0",
+    "flags": "-D warningAsError=true -D warn.sorry=true",
+    "sorry_axioms": 0,
+    "theorems": [
+      "DeletionLabs.delEnergy_neg",
+      "DeletionLabs.delEnergy_reverse",
+      "DeletionLabs.altFlip_breaks_delEnergy",
+      "DeletionLabs.delEnergy_mod4",
+      "DeletionLabs.strict_beat_drops_by_4",
+      "DeletionLabs.mertens_lag_lb_sound",
+      "DeletionLabs.multi_del_prune_sound"
+    ]
+  },
+  "exact_coverage_proofs": [
+    {"n": 14, "expected_2_n_minus_1": 8192, "counted": 8192},
+    {"n": 15, "expected_2_n_minus_1": 16384, "counted": 16384},
+    {"n": 16, "expected_2_n_minus_1": 32768, "counted": 32768},
+    {"n": 17, "expected_2_n_minus_1": 65536, "counted": 65536},
+    {"n": 18, "expected_2_n_minus_1": 131072, "counted": 131072}
+  ],
+  "baseline_parity_vs_joegun": [
+    {"n": 19, "opt_E": 73, "cnt_x0_eq_1": 2, "gpu_s": 0.001},
+    {"n": 20, "opt_E": 93, "cnt_x0_eq_1": 12, "gpu_s": 0.002},
+    {"n": 26, "opt_E": 148, "cnt_x0_eq_1": 12, "gpu_s": 0.007},
+    {"n": 32, "opt_E": 195, "cnt_x0_eq_1": 2, "gpu_s": 0.050, "eff_Gseq_s": 42.73},
+    {"n": 36, "opt_E": 245, "cnt_x0_eq_1": 4, "gpu_s": 0.627, "eff_Gseq_s": 54.80},
+    {"n": 39, "opt_E": 295, "cnt_x0_eq_1": 2, "gpu_s": 5.236, "eff_Gseq_s": 52.50}
+  ],
+  "proved_optima": [
+    {
+      "n": 40,
+      "opt_E": 299,
+      "opt_count_x0_eq_1": 2,
+      "unique_z2xz2_orbits": 1,
+      "sequence": "1111111111000011110010101011001100110101",
+      "gpu_seconds": 10.482,
+      "eff_Gseq_s": 52.45,
+      "cross_split_verified": true,
+      "strict_bound_295_hits": 0
+    },
+    {
+      "n": 41,
+      "opt_E": 316,
+      "opt_count_x0_eq_1": 2,
+      "unique_z2xz2_orbits": 1,
+      "sequence": "11111111100001111001010101100011001100101",
+      "gpu_seconds": 20.786,
+      "eff_Gseq_s": 52.90
+    },
+    {
+      "n": 42,
+      "opt_E": 320,
+      "opt_count_x0_eq_1": 2,
+      "unique_z2xz2_orbits": 1,
+      "sequence": "101010100000010000111100001001111001100110",
+      "gpu_seconds": 41.665,
+      "eff_Gseq_s": 52.78
+    },
+    {
+      "n": 43,
+      "opt_E": 349,
+      "opt_count_x0_eq_1": 4,
+      "unique_z2xz2_orbits": 2,
+      "sequence": "1011010000010111111101011110001110011001101",
+      "gpu_seconds": 92.471,
+      "eff_Gseq_s": 47.56
+    }
+  ],
+  "new_constructions": [],
+  "pillar2_probe_summary": {
+    "slice_ns": [53, 59, 62, 70, 77, 80],
+    "warm_seed_15s_beats": 0,
+    "blind_20s_tied_live": [53]
+  }
+}

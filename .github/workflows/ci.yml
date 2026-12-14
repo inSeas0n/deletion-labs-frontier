@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Lean 4 toolchain via elan
+        run: |
+          TOOLCHAIN=$(tr -d '\r\n' < lean/lean-toolchain)
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain "$TOOLCHAIN"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Tier 1 — Lean 4 zero-sorry kernel check (26 theorems)
+        run: |
+          lean --version
+          lean -D warningAsError=true -D warn.sorry=true lean/DeletionLabs.lean
+
+      - name: Tier 1 — Lake build and paired failing negative controls (3/3)
+        working-directory: lean
+        run: |
+          lake build
+          for f in neg/neg_*.lean; do
+            echo "Checking negative control: $f"
+            if lake env lean "$f"; then
+              echo "ERROR: negative control unexpectedly typechecked: $f"
+              exit 1
+            fi
+          done
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python verification dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install sympy numpy
+
+      - name: Build zero-shared-code C++20 shard auditor
+        run: |
+          g++ -O3 -std=c++20 -Wall -Wextra -o cpp/independent_shard_auditor cpp/independent_shard_auditor.cpp
+
+      - name: Run full end-to-end verification suite
+        run: |
+          python verify_all.py --audit-shards --subtree-checks 2

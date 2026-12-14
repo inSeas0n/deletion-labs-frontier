@@ -1,0 +1,55 @@
+{
+  "legendre_global_max": {
+    "r_star": 0.25,
+    "F_del_star": 1.7142857142857142,
+    "inv_F_del_star": 0.5833333333333334,
+    "tau_star": 0.8590625
+  },
+  "legendre_r_quarter": {
+    "r": 0.25,
+    "F_del": 1.7142857142857142,
+    "inv_F_del": 0.5833333333333334
+  },
+  "fresnel_chirp_scaling": [
+    {
+      "n": 200,
+      "F_del": 2.5156,
+      "F_int": 3.7341,
+      "ratio_del_to_int": 0.6737,
+      "worst_tau": 0.96,
+      "best_phi": 0.0
+    },
+    {
+      "n": 400,
+      "F_del": 2.3873,
+      "F_int": 2.8927,
+      "ratio_del_to_int": 0.8253,
+      "worst_tau": 0.918,
+      "best_phi": 0.1309
+    },
+    {
+      "n": 800,
+      "F_del": 2.7426,
+      "F_int": 3.3297,
+      "ratio_del_to_int": 0.8237,
+      "worst_tau": 0.78,
+      "best_phi": 0.0
+    },
+    {
+      "n": 1600,
+      "F_del": 2.7719,
+      "F_int": 3.2446,
+      "ratio_del_to_int": 0.8543,
+      "worst_tau": 0.921,
+      "best_phi": 0.2618
+    },
+    {
+      "n": 3200,
+      "F_del": 2.8899,
+      "F_int": 3.2487,
+      "ratio_del_to_int": 0.8896,
+      "worst_tau": 0.859,
+      "best_phi": 1.5708
+    }
+  ]
+}

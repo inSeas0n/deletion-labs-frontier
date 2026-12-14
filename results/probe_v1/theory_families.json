@@ -1,0 +1,130 @@
+[
+  {
+    "n": 32,
+    "F_del_rand": 0.6914,
+    "F_int_rotleg": 2.9767,
+    "F_del_rotleg": 1.1578,
+    "F_del_rudin_shapiro": 1.1468,
+    "F_int_chirp": 4.129,
+    "F_del_chirp": 1.7996,
+    "F_del_vchirp": 1.7996,
+    "best_vchirp_params": [
+      0.5,
+      0.0,
+      0.0,
+      0
+    ]
+  },
+  {
+    "n": 40,
+    "F_del_rand": 0.7348,
+    "F_int_rotleg": 4.6512,
+    "F_del_rotleg": 1.1267,
+    "F_del_rudin_shapiro": 1.3508,
+    "F_int_chirp": 4.4444,
+    "F_del_chirp": 1.7323,
+    "F_del_vchirp": 1.7323,
+    "best_vchirp_params": [
+      0.5,
+      0.0,
+      0.0,
+      0
+    ]
+  },
+  {
+    "n": 60,
+    "F_del_rand": 0.7285,
+    "F_int_rotleg": 4.0359,
+    "F_del_rotleg": 1.6529,
+    "F_del_rudin_shapiro": 1.2864,
+    "F_int_chirp": 2.7027,
+    "F_del_chirp": 1.8496,
+    "F_del_vchirp": 1.8496,
+    "best_vchirp_params": [
+      0.5,
+      0.0,
+      0.0,
+      0
+    ]
+  },
+  {
+    "n": 80,
+    "F_del_rand": 0.7446,
+    "F_int_rotleg": 5.0,
+    "F_del_rotleg": 1.4838,
+    "F_del_rudin_shapiro": 1.2349,
+    "F_int_chirp": 3.4632,
+    "F_del_chirp": 1.7903,
+    "F_del_vchirp": 1.7903,
+    "best_vchirp_params": [
+      0.5,
+      0.0,
+      0.0,
+      0
+    ]
+  },
+  {
+    "n": 101,
+    "F_del_rand": 0.8757,
+    "F_int_rotleg": 5.4609,
+    "F_del_rotleg": 1.3699,
+    "F_del_rudin_shapiro": 1.2788,
+    "F_int_chirp": 3.7894,
+    "F_del_chirp": 1.9794,
+    "F_del_vchirp": 1.9794,
+    "best_vchirp_params": [
+      0.5,
+      0.0,
+      0.0,
+      0
+    ]
+  },
+  {
+    "n": 151,
+    "F_del_rand": 0.8421,
+    "F_int_rotleg": 5.4731,
+    "F_del_rotleg": 1.6508,
+    "F_del_rudin_shapiro": 1.3655,
+    "F_int_chirp": 2.7651,
+    "F_del_chirp": 1.9589,
+    "F_del_vchirp": 1.9589,
+    "best_vchirp_params": [
+      0.5,
+      0.0,
+      0.0,
+      0
+    ]
+  },
+  {
+    "n": 211,
+    "F_del_rand": 0.7757,
+    "F_int_rotleg": 5.6484,
+    "F_del_rotleg": 1.6183,
+    "F_del_rudin_shapiro": 1.2861,
+    "F_int_chirp": 2.8951,
+    "F_del_chirp": 2.1447,
+    "F_del_vchirp": 2.1447,
+    "best_vchirp_params": [
+      0.5,
+      0.0,
+      0.0,
+      0
+    ]
+  },
+  {
+    "n": 307,
+    "F_del_rand": 0.8292,
+    "F_int_rotleg": 5.8693,
+    "F_del_rotleg": 1.7222,
+    "F_del_rudin_shapiro": 1.4263,
+    "F_int_chirp": 2.8754,
+    "F_del_chirp": 2.1257,
+    "F_del_vchirp": 2.1257,
+    "best_vchirp_params": [
+      0.5,
+      0.0,
+      0.0,
+      0
+    ]
+  }
+]

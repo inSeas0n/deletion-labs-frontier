@@ -1,0 +1,473 @@
+{
+  "generated_at": "2026-12-14",
+  "network_posts_made": 0,
+  "pillar1_lean4": {
+    "file": "lean/DeletionLabs.lean",
+    "lean_version": "4.36.0",
+    "flags": "-D warningAsError=true -D warn.sorry=true",
+    "sorry_axioms": 0,
+    "theorem_count": 26,
+    "negative_control_count": 3,
+    "negative_controls": [
+      "lean/neg/neg_false_altflip_del_invariance.lean",
+      "lean/neg/neg_false_mod4_n46.lean",
+      "lean/neg/neg_false_legendre_beats_12_7.lean"
+    ],
+    "key_theorems": [
+      "delEnergy_neg",
+      "delEnergy_reverse",
+      "energy_altFlip",
+      "altFlip_breaks_delEnergy",
+      "autocorr_deleteAt_decomp",
+      "autocorr_deleteAt_altFlip",
+      "autocorr_three_block_decomp",
+      "delEnergy_mod4",
+      "strict_beat_drops_by_4",
+      "autocorr_delete_last_eq_delete_first_shift",
+      "autocorr_flipAt",
+      "gray_sq_delta",
+      "mertens_lag_lb_sound",
+      "mertens_sum_lb_sound",
+      "multi_del_prune_sound",
+      "delEnergyT_neg",
+      "delEnergyT_reverse",
+      "delEnergyT_mod4",
+      "delEnergyT_strict_beat_drops_by_4",
+      "altFlip_breaks_delEnergyT2",
+      "crossCorr_sq_sum_eq_parseval",
+      "legendre_t1_chamberA_le_7_12",
+      "legendre_t1_chamberB_le_7_12",
+      "legendre_t1_witness_ge_7_12",
+      "legendre_t2_ridge_le_f2_star",
+      "legendre_t2_witness_pos"
+    ]
+  },
+  "pillar1_exact_optima_40_47": [
+    {
+      "n": 40,
+      "opt_E": 299,
+      "F_del": 2.54348,
+      "opt_count_x0_eq_1": 2,
+      "unique_z2xz2_orbits": 1,
+      "d_outer": 9,
+      "shards_verified": 33,
+      "gpu_sec": 3.101,
+      "eff_Gseq_s": 177.28,
+      "witnesses": [
+        {
+          "sequence": "1111111111000011110010101011001100110101",
+          "mult": 2,
+          "worst_p": 38,
+          "min_1flip_cliff": 88,
+          "max_run": 10
+        }
+      ],
+      "ledger_file": "results/phase2_v1/shards/p102_n40_b299.jsonl",
+      "ledger_sha256": "c31f28c284a44bc68d72d982fcdb75fbbf675db3eee9be5a1047292771541eba"
+    },
+    {
+      "n": 41,
+      "opt_E": 316,
+      "F_del": 2.53165,
+      "opt_count_x0_eq_1": 2,
+      "unique_z2xz2_orbits": 1,
+      "d_outer": 9,
+      "shards_verified": 33,
+      "gpu_sec": 9.768,
+      "eff_Gseq_s": 112.57,
+      "witnesses": [
+        {
+          "sequence": "11111111100001111001010101100011001100101",
+          "mult": 2,
+          "worst_p": 9,
+          "min_1flip_cliff": 84,
+          "max_run": 9
+        }
+      ],
+      "ledger_file": "results/phase2_v1/shards/p102_n41_b316.jsonl",
+      "ledger_sha256": "abb8f2e19b1f545abb0b3d83e1022f624f82c4264557f0783adcb0db1a30a5d6"
+    },
+    {
+      "n": 42,
+      "opt_E": 320,
+      "F_del": 2.62656,
+      "opt_count_x0_eq_1": 2,
+      "unique_z2xz2_orbits": 1,
+      "d_outer": 9,
+      "shards_verified": 33,
+      "gpu_sec": 18.342,
+      "eff_Gseq_s": 119.89,
+      "witnesses": [
+        {
+          "sequence": "101010100000010000111100001001111001100110",
+          "mult": 2,
+          "worst_p": 26,
+          "min_1flip_cliff": 84,
+          "max_run": 6
+        }
+      ],
+      "ledger_file": "results/phase2_v1/shards/p102_n42_b320.jsonl",
+      "ledger_sha256": "5ce4eec86839fc9a130098cbb8dd60dad315bfa82bbef2e5717e273e61cb3a5b"
+    },
+    {
+      "n": 43,
+      "opt_E": 349,
+      "F_del": 2.52722,
+      "opt_count_x0_eq_1": 4,
+      "unique_z2xz2_orbits": 2,
+      "d_outer": 9,
+      "shards_verified": 65,
+      "gpu_sec": 39.426,
+      "eff_Gseq_s": 111.55,
+      "witnesses": [
+        {
+          "sequence": "1011010000010111111101011110001110011001101",
+          "mult": 2,
+          "worst_p": 23,
+          "min_1flip_cliff": 48,
+          "max_run": 7
+        },
+        {
+          "sequence": "1010111111111000001110100111001100101100101",
+          "mult": 2,
+          "worst_p": 2,
+          "min_1flip_cliff": 56,
+          "max_run": 9
+        }
+      ],
+      "ledger_file": "results/phase2_v1/shards/p102_n43_b349.jsonl",
+      "ledger_sha256": "ca9db8a62d1c76f5bfe962d5264e6e7b8b82f95e503a96dc01ab9057c9a1a1f0"
+    },
+    {
+      "n": 44,
+      "opt_E": 361,
+      "F_del": 2.56094,
+      "opt_count_x0_eq_1": 4,
+      "unique_z2xz2_orbits": 2,
+      "d_outer": 10,
+      "shards_verified": 129,
+      "gpu_sec": 80.288,
+      "eff_Gseq_s": 109.56,
+      "witnesses": [
+        {
+          "sequence": "10101000101111000001101101111110111100111001",
+          "mult": 2,
+          "worst_p": 8,
+          "min_1flip_cliff": 100,
+          "max_run": 6
+        },
+        {
+          "sequence": "10011100111010101000000000111100001011001001",
+          "mult": 2,
+          "worst_p": 40,
+          "min_1flip_cliff": 84,
+          "max_run": 9
+        }
+      ],
+      "ledger_file": "results/phase2_v1/shards/p102_n44_b361.jsonl",
+      "ledger_sha256": "454fda3f4183739a3e04ed6b4eaca7e558a9ea649c336c8bb82470376191cd93"
+    },
+    {
+      "n": 45,
+      "opt_E": 374,
+      "F_del": 2.58824,
+      "opt_count_x0_eq_1": 2,
+      "unique_z2xz2_orbits": 1,
+      "d_outer": 10,
+      "shards_verified": 129,
+      "gpu_sec": 154.842,
+      "eff_Gseq_s": 113.61,
+      "witnesses": [
+        {
+          "sequence": "110011100111010101000000000111100001011001001",
+          "mult": 2,
+          "worst_p": 27,
+          "min_1flip_cliff": 60,
+          "max_run": 9
+        }
+      ],
+      "ledger_file": "results/phase2_v1/shards/p102_n45_b374.jsonl",
+      "ledger_sha256": "c1f7e5736943ce4ac0fa41d1743ca107bdb36b65e38b987a96c0fedbc19680a3"
+    },
+    {
+      "n": 46,
+      "opt_E": 394,
+      "F_del": 2.5698,
+      "opt_count_x0_eq_1": 2,
+      "unique_z2xz2_orbits": 1,
+      "d_outer": 10,
+      "shards_verified": 257,
+      "gpu_sec": 193.153,
+      "eff_Gseq_s": 182.16,
+      "witnesses": [
+        {
+          "sequence": "1010100011001110011111101111110000011011011010",
+          "mult": 2,
+          "worst_p": 23,
+          "min_1flip_cliff": 72,
+          "max_run": 6
+        }
+      ],
+      "ledger_file": "results/phase2_v1/shards/p102_n46_b394.jsonl",
+      "ledger_sha256": "f3d44a9fe3ec904579f9d71edab69b06c8db65cf80f778c9fd6b192ef6d52d1e"
+    },
+    {
+      "n": 47,
+      "opt_E": 411,
+      "F_del": 2.57421,
+      "opt_count_x0_eq_1": 2,
+      "unique_z2xz2_orbits": 1,
+      "d_outer": 10,
+      "shards_verified": 513,
+      "gpu_sec": 369.873,
+      "eff_Gseq_s": 190.25,
+      "witnesses": [
+        {
+          "sequence": "10101011100111001100000010000001111100100100101",
+          "mult": 2,
+          "worst_p": 24,
+          "min_1flip_cliff": 32,
+          "max_run": 6
+        }
+      ],
+      "ledger_file": "results/phase2_v1/shards/p102_n47_b411.jsonl",
+      "ledger_sha256": "a08f2282b1a2b650bc5053b1ba1f1243cc9eb38e63d6b877527bc155f2aef11d"
+    }
+  ],
+  "pillar2_dip_targets_summary": {
+    "tested_ns": [
+      53,
+      59,
+      62,
+      63,
+      64,
+      71,
+      74,
+      77,
+      80
+    ],
+    "strict_beats_vs_live": 0,
+    "blind_rediscovered_live": [
+      53
+    ],
+    "note": "All 9 standing dip records held after >16B total exact GPU moves (Tabu + PT + L4 + Delete-Reinsert + cascade), corroborating near-optimality."
+  },
+  "pillar2_beyond_arena_verified": [
+    {
+      "n": 100,
+      "E_del": 1769,
+      "F_del": 2.77021,
+      "E_int": 1058,
+      "F_int": 4.7259,
+      "avg_E_del": 1496.08,
+      "worst_p": 88,
+      "min_1flip_cliff": 164,
+      "max_run": 8,
+      "max_run_over_sqrt_2n": 0.5657,
+      "sequence": "1011010110100101010101110101000000001000000001111111000010011001001101100000111001100111000011100011"
+    },
+    {
+      "n": 128,
+      "E_del": 2819,
+      "F_del": 2.86077,
+      "E_int": 1980,
+      "F_int": 4.13737,
+      "avg_E_del": 2444.34,
+      "worst_p": 36,
+      "min_1flip_cliff": 140,
+      "max_run": 15,
+      "max_run_over_sqrt_2n": 0.9375,
+      "sequence": "10101010101011010110101001011011010010011011011001001100110011001100011100111000111000011110000111100000001111111000000000000000"
+    },
+    {
+      "n": 150,
+      "E_del": 3750,
+      "F_del": 2.96013,
+      "E_int": 2591,
+      "F_int": 4.34195,
+      "avg_E_del": 3253.47,
+      "worst_p": 44,
+      "min_1flip_cliff": 172,
+      "max_run": 16,
+      "max_run_over_sqrt_2n": 0.9238,
+      "sequence": "101010101010101001010101101011010010110110110110100110010011011001100110011001100011000111000110001111000011110000111111000000111111110000000000000000"
+    },
+    {
+      "n": 200,
+      "E_del": 6559,
+      "F_del": 3.01883,
+      "E_int": 4220,
+      "F_int": 4.73934,
+      "avg_E_del": 5551.92,
+      "worst_p": 44,
+      "min_1flip_cliff": 252,
+      "max_run": 19,
+      "max_run_over_sqrt_2n": 0.95,
+      "sequence": "10101010101010100101010110101101011010110100100101101001001101001101101100110110010011001100110011001100111001000111000110011110000111000111000011111000011110000000011111111000000001111111111111111111"
+    }
+  ],
+  "pillar3_analytic_theorems": {
+    "rotated_legendre_single_deletion": {
+      "formula": "1/F_del(r, tau) = -1/3 + 4m - 12m^2 + (32/3)m^3 + S_LL + S_RR + 4*S_LR, m=min(tau,1-tau)",
+      "global_sup_F_del": 1.7142857142857142,
+      "global_sup_exact_fraction": "12/7",
+      "optimal_shift_r": 0.25,
+      "worst_cut_tau": [
+        0.25,
+        0.75
+      ],
+      "collapse_from_intact_pct": 71.43,
+      "verified_primes": [
+        101,
+        211,
+        401,
+        601,
+        809,
+        1009,
+        1601,
+        3203
+      ]
+    },
+    "rotated_legendre_two_deletion": {
+      "chambers": 13,
+      "nonpeak_bernstein_triangles": 43,
+      "peak_vridge_triangles": 2,
+      "h_star_exact": "(26 - sqrt(71)) / 220",
+      "h_star_float": 0.0798811374,
+      "f2_star_exact": "(27194 + 71*sqrt(71)) / 36300",
+      "f2_star_float": 0.7656269045,
+      "F_2del_star_exact": "(326328 - 852*sqrt(71)) / 244349",
+      "F_2del_star_float": 1.3061192
+    },
+    "fresnel_chirp_analytic_theory": {
+      "unimodular_chirp_law": {
+        "exact_intact_const": "2/pi",
+        "exact_t1_worst_const": "6/pi",
+        "n_tested": 32000,
+        "checks": [
+          {
+            "case": "intact",
+            "emp": 0.636599,
+            "theory": 0.63662,
+            "err": 2.1e-05
+          },
+          {
+            "case": "t=1 tau=0.25",
+            "emp": 1.273442,
+            "theory": 1.27324,
+            "err": 0.000203
+          },
+          {
+            "case": "t=1 tau=0.50",
+            "emp": 1.909999,
+            "theory": 1.909859,
+            "err": 0.00014
+          },
+          {
+            "case": "t=2 tau=(0.45,0.55)",
+            "emp": 3.11866,
+            "theory": 3.120782,
+            "err": 0.002122
+          },
+          {
+            "case": "t=2 tau=(1/3,2/3)",
+            "emp": 2.547129,
+            "theory": 2.546479,
+            "err": 0.00065
+          }
+        ]
+      },
+      "binary_chirp_zeta5_resonance": {
+        "incoherent_invF_exact": "1 - (62/pi^4)*zeta(5)",
+        "incoherent_invF_float": 0.34000492,
+        "incoherent_F_float": 2.941134,
+        "dominant_1333_amp_exact": "512 / (81*sqrt(3)*pi^4)",
+        "dominant_1333_amp_float": 0.03746492,
+        "B_coh_bound_M31": 0.05199742,
+        "universal_F_tdel_floor_M31": 2.551005,
+        "asymptotic_minimax_F_1del": 3.00664,
+        "n_mod_3_checks": {
+          "n65535_mod3_0": {
+            "emp": 0.350356,
+            "leading_theory": 0.340005,
+            "full_M15_theory": 0.346792
+          },
+          "n65536_mod3_1": {
+            "emp": 0.3711,
+            "leading_theory": 0.37245,
+            "full_M15_theory": 0.370519
+          },
+          "n65537_mod3_2": {
+            "emp": 0.310012,
+            "leading_theory": 0.307559,
+            "full_M15_theory": 0.307215
+          }
+        },
+        "n65536_opt_phi_F_int": 3.26036,
+        "n65536_opt_phi_F_del_15cut": 2.99363
+      }
+    },
+    "fresnel_chirp_asymptotic_immunity": {
+      "fresnel_immunity": [
+        {
+          "n": 100,
+          "F_int": 3.0979,
+          "F_1del": 1.9978,
+          "ratio": 0.6449,
+          "deficit_times_sqrt_n": 3.551,
+          "F_2del_grid": 1.4565
+        },
+        {
+          "n": 200,
+          "F_int": 3.7341,
+          "F_1del": 2.2994,
+          "ratio": 0.6158,
+          "deficit_times_sqrt_n": 5.434,
+          "F_2del_grid": 1.8246
+        },
+        {
+          "n": 400,
+          "F_int": 3.0026,
+          "F_1del": 2.3957,
+          "ratio": 0.7979,
+          "deficit_times_sqrt_n": 4.043,
+          "F_2del_grid": 2.0336
+        },
+        {
+          "n": 800,
+          "F_int": 3.3297,
+          "F_1del": 2.7873,
+          "ratio": 0.8371,
+          "deficit_times_sqrt_n": 4.607,
+          "F_2del_grid": 2.4278
+        },
+        {
+          "n": 1600,
+          "F_int": 3.139,
+          "F_1del": 2.7137,
+          "ratio": 0.8645,
+          "deficit_times_sqrt_n": 5.42,
+          "F_2del_grid": 2.4262
+        },
+        {
+          "n": 3200,
+          "F_int": 3.2487,
+          "F_1del": 2.8765,
+          "ratio": 0.8854,
+          "deficit_times_sqrt_n": 6.481,
+          "F_2del_grid": 2.7425
+        },
+        {
+          "n": 6400,
+          "F_int": 3.1267,
+          "F_1del": 2.8299,
+          "ratio": 0.9051,
+          "deficit_times_sqrt_n": 7.594,
+          "F_2del_grid": 2.7105
+        }
+      ],
+      "legendre_p1601_f2del": 1.3373
+    },
+    "monotone_run_law": "L_max(n) ~ sqrt(2n) = 1.4142 * sqrt(n) (first half-period of sgn(sin(pi*j^2/(2n))))"
+  }
+}
