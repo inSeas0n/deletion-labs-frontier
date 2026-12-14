@@ -4,6 +4,14 @@ title: "Deletion-Robust Low-Autocorrelation Binary Sequences: Exact Symmetry Col
 type: software
 version: "1.0.0"
 date-released: "2026-12-14"
+doi: "10.5281/zenodo.25193546"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25193546"
+    description: "Zenodo archival DOI for v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25193545"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 license:
   - MIT
   - CC0-1.0

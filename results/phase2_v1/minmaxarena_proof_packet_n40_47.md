@@ -4,9 +4,11 @@
 
 - **Author:** Jordan D. Endres (Independent Researcher, ORCID `0009-0007-1081-324X`, `jdendres93@gmail.com`)
 - **Date:** 2026-12-14
+- **Permanent Archive (Zenodo):** `v1.0.0` DOI [`10.5281/zenodo.25193546`](https://doi.org/10.5281/zenodo.25193546) (Concept DOI [`10.5281/zenodo.25193545`](https://doi.org/10.5281/zenodo.25193545))
+- **Repository (CI-Verified):** [`github.com/inSeas0n/deletion-labs-frontier`](https://github.com/inSeas0n/deletion-labs-frontier)
 - **Problem:** MinMax Arena `P102` — Low autocorrelation after one deletion (`single-deletion-autocorrelation`)
 - **Scope:** Exhaustive exact global optimality certification across **8 consecutive lengths $n = 40..47$** ($2^{47} \approx 1.41 \times 10^{14}$ binary sequences, $256\times$ beyond the prior $n = 39$ exact frontier), confirming that every standing MinMax Arena record on $n = 40..47$ is globally optimal, alongside exact optimal counts, canonical $\mathbb{Z}_2 \times \mathbb{Z}_2$ orbits, cryptographic SHA-256 shard ledgers, and **26 machine-checked Lean 4.36.0 theorems + 3 failing negative controls**.
-- **Status:** **LOCAL DRY-RUN ONLY** — prepared for human review prior to any external submission.
+- **Status:** Ready for submission (archived under permanent Zenodo DOI; awaiting explicit human submission).
 
 ---
 
@@ -77,4 +79,4 @@ Notable structural observation: the unique optimal orbit at $n = 45$ is an exact
 - **Analytic Theory Highlights:** Proves a two-case mixed Weil–Perel'muter cross-shift lemma and general fixed-$t$ Rotated Legendre ceiling ($12/7 \approx 1.7143$ at $t=1$; globally Bernstein-certified $(326328 - 852\sqrt{71})/244349 \approx 1.3061$ at $t=2$), unimodular linear chirp $t$-deletion law $F_{t\text{-del}}(z) \sim \frac{\pi}{2(2t+1)}\sqrt{n}$, and $M$-harmonic Fresnel chirp universal $\zeta(5)$ floor ($F_{\mathrm{incoh}} \approx 2.9411$) + Diophantine $(1,-3;3,3)$ resonance verified through $n = 262{,}144$ (predicting analytic $F_{\mathrm{del}} > 3.00$ at $\phi^{\ast} \approx 21.09^{\circ}$).
 - **Hardness Audit of Standing $n = 53..80$ Records:** Over $1.6 \times 10^{10}$ exact GPU moves across the 9 largest negative-residual dip instances ($n \in \{53, 59, 62, 63, 64, 71, 74, 77, 80\}$) rediscovered $n = 53$ ($E_{\mathrm{del}} = 514$) blind in $5.4\text{ s}$ and found $0/9$ beats, confirming deep isolated basins.
 - **New Open Beyond-Arena Benchmarks ($n = 100..200$):** Blind GPU $L_4$-Tabu + Delete-Reinsert search establishes verified reference baselines at $n = 100$ ($1769$, $F_{\mathrm{del}} = 2.7702$), $n = 128$ ($2819$, $2.8608$), $n = 150$ ($3750$, $2.9601$), and **$n = 200$ ($6559$, $F_{\mathrm{del}} = 3.0188$, first verified $> 3.00$ sequence)**.
-- **Full Preprint & Reproducibility Kit:** [`paper/deletion_labs.tex`](../../paper/deletion_labs.tex) and [`verify_all.py`](../../verify_all.py) (code MIT, data CC0-1.0, manuscript CC-BY-4.0; AI assistance by Gemini 4 Neon xHigh, all proofs and results human-verified).
+- **Full Preprint & Reproducibility Kit:** [`paper/deletion_labs.tex`](../../paper/deletion_labs.tex) and [`verify_all.py`](../../verify_all.py) at [`github.com/inSeas0n/deletion-labs-frontier`](https://github.com/inSeas0n/deletion-labs-frontier) (Zenodo `v1.0.0`: [`10.5281/zenodo.25193546`](https://doi.org/10.5281/zenodo.25193546); code MIT, data CC0-1.0, manuscript CC-BY-4.0; AI assistance by Gemini 4 Neon xHigh, all proofs and results human-verified).

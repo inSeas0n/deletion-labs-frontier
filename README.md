@@ -1,9 +1,12 @@
 # Deletion-LABS Frontier (`deletion-labs-frontier`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25193546.svg)](https://doi.org/10.5281/zenodo.25193546) [![CI](https://github.com/inSeas0n/deletion-labs-frontier/actions/workflows/ci.yml/badge.svg)](https://github.com/inSeas0n/deletion-labs-frontier/actions/workflows/ci.yml)
+
 **Deletion-Robust Low-Autocorrelation Binary Sequences: Exact Symmetry Collapse, General $t$-Deletion Legendre Ceilings, Fresnel Chirp $\zeta(5)$ Resonance Theory, and Exact Optima Through $n = 47$**
 
 - **Author:** Jordan D. Endres (Independent Researcher)
 - **Contact & Identity:** `jdendres93@gmail.com` · [ORCID `0009-0007-1081-324X`](https://orcid.org/0009-0007-1081-324X) · [jordanendres.com](https://jordanendres.com) · GitHub `@inSeas0n`
+- **Archival DOIs (Zenodo):** `v1.0.0`: [`10.5281/zenodo.25193546`](https://doi.org/10.5281/zenodo.25193546) · Concept (all versions): [`10.5281/zenodo.25193545`](https://doi.org/10.5281/zenodo.25193545)
 - **Manuscript Source:** [`paper/deletion_labs.tex`](paper/deletion_labs.tex) (16-page arXiv-ready LaTeX source with offline pure-TikZ vector figures in [`paper/figures/`](paper/figures/); compiled `.pdf` binaries are intentionally untracked in git and buildable locally via `tectonic` or `pdflatex`)
 - **Benchmark Context:** MinMax Arena `P102` (`single-deletion-autocorrelation`)
 
