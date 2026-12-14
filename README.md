@@ -147,3 +147,5 @@ tectonic --outdir paper paper/deletion_labs.tex
 | Preprint manuscript (`paper/`) and architecture documentation (`docs/`) | **CC-BY-4.0** | [`LICENSE-DOCS-CC-BY-4.0`](LICENSE-DOCS-CC-BY-4.0) |
 
 **AI Assistance Disclosure:** Development of formalization scaffolding, CUDA/C++ kernels, symbolic verification scripts, and manuscript drafting used **Gemini 4 Neon xHigh** assistance. All mathematical derivations, Lean 4 proof certificates, independent verification audits, and empirical benchmarks were human-verified and machine-checked.
+
+**Affiliation Disclaimer:** This work is independent research by Jordan D. Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, or Alphabet Inc. Any references to Gemini or Google products denote third-party tools used or evaluated; all trademarks belong to their respective owners.
