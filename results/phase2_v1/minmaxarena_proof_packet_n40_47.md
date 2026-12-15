@@ -41,7 +41,7 @@ Notable structural observation: the unique optimal orbit at $n = 45$ is an exact
 2. **Exact Zero-Spill GPU Search Engine (`cuda/p102_gpu_exact_v2.cu`):**
    - Executed on a single NVIDIA RTX 4070 Ti SUPER (`sm_89`, `< 8 MiB` VRAM), compiled via NVRTC 13.0 without `--use_fast_math`, **0 bytes** of local/register spills across all $n \le 47$.
    - Exact $|G|=4$ canonical outside-in partition ($s_0 = +1$, outer pairs $(s_d, s_{n-1-d})$ with reversal symmetry tracking `sym_state`; `sym_state=1` emits exact multiplicity $2$ and `sym_state=0` performs exact `__brevll` canonical tie-break on hits).
-   - Bias-$+64$ `uint8` SWAR packing (4 lags per `uint32_t`, carry-free for all $n \le 58$) + 1-cycle PTX `dp4a.u32.u32` Gray updates + warp-uniform `__shared__` mask table + 50%-step compile-time odd unrolling.
+   - Bias-$`+64`$ `uint8` SWAR packing (4 lags per `uint32_t`, carry-free for all $n \le 58$) + 1-cycle PTX `dp4a.u32.u32` Gray updates + warp-uniform `__shared__` mask table + 50%-step compile-time odd unrolling.
    - Resumable outer-shard dispatch emitting a deterministic JSONL ledger containing an inline FIPS-180-4 SHA-256 digest of every outer-task `uint64_t[]` shard buffer.
 
 ---
@@ -51,7 +51,7 @@ Notable structural observation: the unique optimal orbit at $n = 45$ is an exact
 | Audit Layer | Tool / Scope | Verified Result |
 |---|---|---|
 | Full-space conservation (`bound=999999`) | `p102_gpu_exact_v2.exe`, $n = 14..18$ | Exact $2^{n-1}$ hits (`8192`, `16384`, `32768`, `65536`, `131072`) |
-| Exact parity vs. MinMax Arena $n=4..39$ table | `p102_gpu_exact_v2.exe`, $n \in \{19,20,26,32,36,39\}$ | 100% match on $E_{\mathrm{del}}^{\ast}$, `#(x_0=1)`, and witnesses |
+| Exact parity vs. MinMax Arena $n=4..39$ table | `p102_gpu_exact_v2.exe`, $`n \in \{19,20,26,32,36,39\}`$ | 100% match on $E_{\mathrm{del}}^{\ast}$, `#(x_0=1)`, and witnesses |
 | Cross-engine & `--resume` parity | `v1` vs. `v2.2` ($n=40..42$) + resume replay ($n=40$) | 100% bit-for-bit identical witness sets and counts |
 | Zero-shared-code C++20 shard & leaf audit | `cpp/independent_shard_auditor.cpp` (plain `std::popcount`) | **1,192 / 1,192** shard SHA-256 matches, **4,194,304** random CPU leaves replayed, **0** unrecorded hits |
 | Pure-Python arbitrary-precision & negative controls | `python/verify_phase2_all.py` | 36/36 baselines, 10/10 $n=40..47$ orbits, **4/4** negative controls (**435/435** single-bit corruptions strictly raise $E_{\mathrm{del}}$) |
@@ -76,7 +76,7 @@ Notable structural observation: the unique optimal orbit at $n = 45$ is an exact
 
 ## 5. Additional Scientific Context (Non-Record Contributions)
 
-- **Analytic Theory Highlights:** Proves a two-case mixed Weil–Perel'muter cross-shift lemma and general fixed-$t$ Rotated Legendre ceiling ($12/7 \approx 1.7143$ at $t=1$; globally Bernstein-certified $(326328 - 852\sqrt{71})/244349 \approx 1.3061$ at $t=2$), unimodular linear chirp $t$-deletion law $F_{t\text{-del}}(z) \sim \frac{\pi}{2(2t+1)}\sqrt{n}$, and $M$-harmonic Fresnel chirp universal $\zeta(5)$ floor ($F_{\mathrm{incoh}} \approx 2.9411$) + Diophantine $(1,-3;3,3)$ resonance verified through $n = 262{,}144$ (predicting analytic $F_{\mathrm{del}} > 3.00$ at $\phi^{\ast} \approx 21.09^{\circ}$).
-- **Hardness Audit of Standing $n = 53..80$ Records:** Over $1.6 \times 10^{10}$ exact GPU moves across the 9 largest negative-residual dip instances ($n \in \{53, 59, 62, 63, 64, 71, 74, 77, 80\}$) rediscovered $n = 53$ ($E_{\mathrm{del}} = 514$) blind in $5.4\text{ s}$ and found $0/9$ beats, confirming deep isolated basins.
+- **Analytic Theory Highlights:** Proves a two-case mixed Weil–Perel'muter cross-shift lemma and general fixed-$`t`$ Rotated Legendre ceiling ($12/7 \approx 1.7143$ at $t=1$; globally Bernstein-certified $(326328 - 852\sqrt{71})/244349 \approx 1.3061$ at $t=2$), unimodular linear chirp $t$-deletion law $F_{t\text{-del}}(z) \sim \frac{\pi}{2(2t+1)}\sqrt{n}$, and $M$-harmonic Fresnel chirp universal $\zeta(5)$ floor ($F_{\mathrm{incoh}} \approx 2.9411$) + Diophantine $(1,-3;3,3)$ resonance verified through $n = 262{,}144$ (predicting analytic $F_{\mathrm{del}} > 3.00$ at $\phi^{\ast} \approx 21.09^{\circ}$).
+- **Hardness Audit of Standing $n = 53..80$ Records:** Over $1.6 \times 10^{10}$ exact GPU moves across the 9 largest negative-residual dip instances ($`n \in \{53, 59, 62, 63, 64, 71, 74, 77, 80\}`$) rediscovered $n = 53$ ($E_{\mathrm{del}} = 514$) blind in $5.4\text{ s}$ and found $0/9$ beats, confirming deep isolated basins.
 - **New Open Beyond-Arena Benchmarks ($n = 100..200$):** Blind GPU $L_4$-Tabu + Delete-Reinsert search establishes verified reference baselines at $n = 100$ ($1769$, $F_{\mathrm{del}} = 2.7702$), $n = 128$ ($2819$, $2.8608$), $n = 150$ ($3750$, $2.9601$), and **$n = 200$ ($6559$, $F_{\mathrm{del}} = 3.0188$, first verified $> 3.00$ sequence)**.
 - **Full Preprint & Reproducibility Kit:** [`paper/deletion_labs.tex`](../../paper/deletion_labs.tex) and [`verify_all.py`](../../verify_all.py) at [`github.com/inSeas0n/deletion-labs-frontier`](https://github.com/inSeas0n/deletion-labs-frontier) (Zenodo `v1.0.0`: [`10.5281/zenodo.25193546`](https://doi.org/10.5281/zenodo.25193546); code MIT, data CC0-1.0, manuscript CC-BY-4.0; AI assistance by Gemini 4 Neon xHigh, all proofs and results human-verified).
