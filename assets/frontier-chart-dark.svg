@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 896" width="900" height="896" role="img" aria-labelledby="dlabs-frontier-dark-t dlabs-frontier-dark-d">
+  <title id="dlabs-frontier-dark-t">Deletion-LABS Frontier Exact Optima and Asymptotic Ceilings</title>
+  <desc id="dlabs-frontier-dark-d">Shows exact global deletion-LABS optima through n=47 across 1,192 SHA-256 shards, blind n=200 F=3.0188 breakthrough, and Rotated Legendre vs Fresnel zeta(5) asymptotic ceilings.</desc>
+  <defs>
+    <linearGradient id="dlabs-frontier-dark-crown" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4C96FF"/>
+      <stop offset="20%" stop-color="#A8A7FF"/>
+      <stop offset="44%" stop-color="#FF62A1"/>
+      <stop offset="58%" stop-color="#FF595E"/>
+      <stop offset="76%" stop-color="#FFD22E"/>
+      <stop offset="90%" stop-color="#1CD173"/>
+      <stop offset="100%" stop-color="#79C7FF"/>
+    </linearGradient>
+    <clipPath id="dlabs-frontier-dark-card-clip">
+      <rect x="8" y="8" width="884" height="880" rx="20"/>
+    </clipPath>
+    <radialGradient id="dlabs-frontier-dark-glow" cx="50%" cy="0%" r="72%">
+      <stop offset="0%" stop-color="#1CD173" stop-opacity="0.16"/>
+      <stop offset="65%" stop-color="#1CD173" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#1CD173" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="8" y="8" width="884" height="880" rx="20" fill="#141619" stroke="#2C313C" stroke-width="1.2"/>
+  <g clip-path="url(#dlabs-frontier-dark-card-clip)">
+    <rect x="8" y="8" width="884" height="880" fill="url(#dlabs-frontier-dark-glow)"/>
+    <rect x="8" y="8" width="884" height="4" fill="url(#dlabs-frontier-dark-crown)"/>
+  </g>
+  <g transform="translate(40.0,40.0)">
+    <path d="M 0 -7.5 A 7.5 7.5 0 0 1 7.5 0" fill="none" stroke="#4285F4" stroke-width="3.1"/>
+    <path d="M 7.5 0 A 7.5 7.5 0 0 1 0 7.5" fill="none" stroke="#EA4335" stroke-width="3.1"/>
+    <path d="M 0 7.5 A 7.5 7.5 0 0 1 -7.5 0" fill="none" stroke="#FBBC04" stroke-width="3.1"/>
+    <path d="M -7.5 0 A 7.5 7.5 0 0 1 0 -7.5" fill="none" stroke="#34A853" stroke-width="3.1"/>
+    <circle cx="0" cy="0" r="3.5" fill="#141619"/>
+  </g>
+  <text x="58" y="45" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" letter-spacing="0.8" fill="#6FE8B0">DELETION-LABS FRONTIER (P102) · v1.0.0</text>
+  <text x="32" y="80" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="25.5" font-weight="800" letter-spacing="-0.4" fill="#F0F2F5">Exact Optima Through n = 47 &amp; Asymptotic Ceilings</text>
+  <rect x="28" y="102" width="844" height="332" rx="16" fill="#1A1C20" stroke="#245E46" stroke-width="1.2"/>
+  <text x="46" y="134" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="800" fill="#6FE8B0">Exact Global Optima (n = 40..47, 1,192 SHA-256 Shards) &amp; n = 200 Discovery</text>
+  <text x="46" y="161" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#A8B2C2">Length &amp; Audit Scope</text>
+  <text x="372" y="161" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#A8B2C2">Energy</text>
+  <text x="390" y="161" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#A8B2C2">Deletion Merit Factor F</text>
+  <text x="744" y="161" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#A8B2C2">Score</text>
+  <text x="854" y="161" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#A8B2C2">Rate / Cliff</text>
+  <line x1="46" y1="171" x2="854" y2="171" stroke="#2E3442" stroke-width="1"/>
+  <text x="46" y="201.0" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="700" fill="#F0F2F5">n = 40  (Exact · 33 shards)</text>
+  <text x="372" y="201.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.2" font-weight="600" fill="#C2C9D6">E* = 299</text>
+  <rect x="390.0" y="185" width="240.0" height="21" rx="6" fill="#141619" stroke="#2C313C" stroke-width="0.9"/>
+  <rect x="390.0" y="185" width="185.0" height="21" rx="6" fill="#1CD173" stroke="#245E46" stroke-width="0.8" opacity="0.95"/>
+  <text x="744" y="201.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#F0F2F5">F = 2.5435</text>
+  <text x="854" y="201.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#6FE8B0">177.3 Gseq/s</text>
+  <text x="46" y="241.0" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="700" fill="#F0F2F5">n = 42  (Exact · 33 shards)</text>
+  <text x="372" y="241.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.2" font-weight="600" fill="#C2C9D6">E* = 320</text>
+  <rect x="390.0" y="225" width="240.0" height="21" rx="6" fill="#141619" stroke="#2C313C" stroke-width="0.9"/>
+  <rect x="390.0" y="225" width="191.0" height="21" rx="6" fill="#1CD173" stroke="#245E46" stroke-width="0.8" opacity="0.95"/>
+  <text x="744" y="241.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#F0F2F5">F = 2.6266</text>
+  <text x="854" y="241.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#6FE8B0">119.9 Gseq/s</text>
+  <text x="46" y="281.0" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="700" fill="#F0F2F5">n = 45  (Exact · 129 shards)</text>
+  <text x="372" y="281.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.2" font-weight="600" fill="#C2C9D6">E* = 374</text>
+  <rect x="390.0" y="265" width="240.0" height="21" rx="6" fill="#141619" stroke="#2C313C" stroke-width="0.9"/>
+  <rect x="390.0" y="265" width="188.2" height="21" rx="6" fill="#1CD173" stroke="#245E46" stroke-width="0.8" opacity="0.95"/>
+  <text x="744" y="281.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#F0F2F5">F = 2.5882</text>
+  <text x="854" y="281.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#6FE8B0">113.6 Gseq/s</text>
+  <text x="46" y="321.0" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="700" fill="#F0F2F5">n = 46  (Exact · 257 shards)</text>
+  <text x="372" y="321.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.2" font-weight="600" fill="#C2C9D6">E* = 394</text>
+  <rect x="390.0" y="305" width="240.0" height="21" rx="6" fill="#141619" stroke="#2C313C" stroke-width="0.9"/>
+  <rect x="390.0" y="305" width="186.9" height="21" rx="6" fill="#1CD173" stroke="#245E46" stroke-width="0.8" opacity="0.95"/>
+  <text x="744" y="321.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#F0F2F5">F = 2.5698</text>
+  <text x="854" y="321.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#6FE8B0">182.2 Gseq/s</text>
+  <text x="46" y="361.0" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="700" fill="#F0F2F5">n = 47  (Exact · 513 shards)</text>
+  <text x="372" y="361.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.2" font-weight="600" fill="#C2C9D6">E* = 411</text>
+  <rect x="390.0" y="345" width="240.0" height="21" rx="6" fill="#141619" stroke="#2C313C" stroke-width="0.9"/>
+  <rect x="390.0" y="345" width="187.2" height="21" rx="6" fill="#4C96FF" stroke="#2E4E80" stroke-width="0.8" opacity="0.95"/>
+  <text x="744" y="361.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#F0F2F5">F = 2.5742</text>
+  <text x="854" y="361.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#8EBCFF">190.3 Gseq/s</text>
+  <text x="46" y="401.0" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="700" fill="#F0F2F5">n = 200 (L4-Tabu Discovery)</text>
+  <text x="372" y="401.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.2" font-weight="600" fill="#C2C9D6">E = 6559</text>
+  <rect x="390.0" y="385" width="240.0" height="21" rx="6" fill="#141619" stroke="#2C313C" stroke-width="0.9"/>
+  <rect x="390.0" y="385" width="219.5" height="21" rx="6" fill="#FFD22E" stroke="#6B561B" stroke-width="0.8" opacity="0.95"/>
+  <text x="744" y="401.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#F0F2F5">F = 3.0188</text>
+  <text x="854" y="401.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#FFE074">+252 cliff</text>
+  <rect x="28" y="452" width="844" height="298" rx="16" fill="#1A1C20" stroke="#2E4E80" stroke-width="1.2"/>
+  <text x="46" y="484" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="800" fill="#8EBCFF">Asymptotic Deletion Ceilings vs. Fresnel ζ(5) Resonance Theory</text>
+  <text x="854" y="484" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#A8B2C2">Merit Factor F</text>
+  <line x1="46" y1="496" x2="854" y2="496" stroke="#2E3442" stroke-width="1"/>
+  <text x="46" y="528.0" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="700" fill="#F0F2F5">Rotated Legendre t = 2 Ceiling</text>
+  <rect x="356.0" y="512" width="310.0" height="21" rx="6" fill="#141619" stroke="#2C313C" stroke-width="0.9"/>
+  <rect x="356.0" y="512" width="122.7" height="21" rx="6" fill="#FF595E" opacity="0.95"/>
+  <text x="854" y="528.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#FF94B2">1.3061 (-78.2%)</text>
+  <text x="46" y="566.0" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="700" fill="#F0F2F5">Rotated Legendre t = 1 Ceiling</text>
+  <rect x="356.0" y="550" width="310.0" height="21" rx="6" fill="#141619" stroke="#2C313C" stroke-width="0.9"/>
+  <rect x="356.0" y="550" width="161.0" height="21" rx="6" fill="#FF595E" opacity="0.95"/>
+  <text x="854" y="566.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#FF94B2">12/7 = 1.7143 (-71.4%)</text>
+  <text x="46" y="604.0" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="700" fill="#F0F2F5">Binary Fresnel Multi-Del (t ≥ 2)</text>
+  <rect x="356.0" y="588" width="310.0" height="21" rx="6" fill="#141619" stroke="#2C313C" stroke-width="0.9"/>
+  <rect x="356.0" y="588" width="239.5" height="21" rx="6" fill="#4C96FF" opacity="0.95"/>
+  <text x="854" y="604.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#8EBCFF">≥ 2.55 (1.95× Leg.)</text>
+  <text x="46" y="642.0" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="700" fill="#F0F2F5">M-Harmonic ζ(5) Incoherent Floor</text>
+  <rect x="356.0" y="626" width="310.0" height="21" rx="6" fill="#141619" stroke="#2C313C" stroke-width="0.9"/>
+  <rect x="356.0" y="626" width="276.3" height="21" rx="6" fill="#8D8BFF" opacity="0.95"/>
+  <text x="854" y="642.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#BCB9FF">2.9411 (all fixed t)</text>
+  <text x="46" y="680.0" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="700" fill="#F0F2F5">Clipped Fresnel Optimal Phase</text>
+  <rect x="356.0" y="664" width="310.0" height="21" rx="6" fill="#141619" stroke="#2C313C" stroke-width="0.9"/>
+  <rect x="356.0" y="664" width="283.2" height="21" rx="6" fill="#1CD173" opacity="0.95"/>
+  <text x="854" y="680.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#6FE8B0">3.0149 (n = 64,000)</text>
+  <text x="46" y="718.0" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="700" fill="#F0F2F5">L4-Tabu + Delete-Reinsert (n=200)</text>
+  <rect x="356.0" y="702" width="310.0" height="21" rx="6" fill="#141619" stroke="#2C313C" stroke-width="0.9"/>
+  <rect x="356.0" y="702" width="283.6" height="21" rx="6" fill="#FFD22E" opacity="0.95"/>
+  <text x="854" y="718.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#FFE074">3.0188 (First &gt; 3.00)</text>
+  <g transform="translate(28.0,768)">
+    <rect x="0" y="0" width="270" height="102" rx="14" fill="#1A1C20" stroke="#424087" stroke-width="1.2"/>
+    <rect x="16" y="10" width="44" height="4" rx="2" fill="#8D8BFF"/>
+    <text x="16" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="19.5" font-weight="800" fill="#BCB9FF">26 Lean + 3 Neg</text>
+    <text x="16" y="65" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#F0F2F5">Pure Init-only · 0 sorryAx</text>
+    <text x="16" y="87" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#C7CDD6">Z[√71] &amp; Parseval certs</text>
+  </g>
+  <g transform="translate(315.0,768)">
+    <rect x="0" y="0" width="270" height="102" rx="14" fill="#1A1C20" stroke="#245E46" stroke-width="1.2"/>
+    <rect x="16" y="10" width="44" height="4" rx="2" fill="#1CD173"/>
+    <text x="16" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="19.5" font-weight="800" fill="#6FE8B0">256× Exact Leap</text>
+    <text x="16" y="65" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#F0F2F5">n = 40..47 beyond n = 39</text>
+    <text x="16" y="87" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#C7CDD6">4.19M CPU + 435 neg flips</text>
+  </g>
+  <g transform="translate(602.0,768)">
+    <rect x="0" y="0" width="270" height="102" rx="14" fill="#1A1C20" stroke="#2E4E80" stroke-width="1.2"/>
+    <rect x="16" y="10" width="44" height="4" rx="2" fill="#4C96FF"/>
+    <text x="16" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="19.5" font-weight="800" fill="#8EBCFF">0 B GPU Spills</text>
+    <text x="16" y="65" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#F0F2F5">sm_89 SWAR + dp4a Gray</text>
+    <text x="16" y="87" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#C7CDD6">&lt; 8 MiB VRAM · 190.3 Gs/s</text>
+  </g>
+</svg>
