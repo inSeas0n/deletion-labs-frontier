@@ -1,6 +1,12 @@
 name = "deletion_labs_proofs"
 version = "1.0.0"
-defaultTargets = ["DeletionLabs"]
+defaultTargets = ["DeletionLabs", "DeletionLabsUmbrella", "Challenge"]
 
 [[lean_lib]]
 name = "DeletionLabs"
+
+[[lean_lib]]
+name = "DeletionLabsUmbrella"
+
+[[lean_lib]]
+name = "Challenge"

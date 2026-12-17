@@ -1,0 +1,66 @@
+{
+  "schema_version": "palomar-comparator-v1",
+  "challenge_module": "Challenge",
+  "solution_module": "DeletionLabsUmbrella",
+  "theorem_names": [
+    "DeletionLabs.delEnergy_neg",
+    "DeletionLabs.delEnergy_reverse",
+    "DeletionLabs.energy_altFlip",
+    "DeletionLabs.autocorr_deleteAt_decomp",
+    "DeletionLabs.autocorr_deleteAt_altFlip",
+    "DeletionLabs.autocorr_three_block_decomp",
+    "DeletionLabs.altFlip_breaks_delEnergy",
+    "DeletionLabs.crossCorr_sq_sum_eq_parseval",
+    "DeletionLabs.delEnergy_mod4",
+    "DeletionLabs.strict_beat_drops_by_4",
+    "DeletionLabs.autocorr_delete_last_eq_delete_first_shift",
+    "DeletionLabs.autocorr_flipAt",
+    "DeletionLabs.gray_sq_delta",
+    "DeletionLabs.mertens_lag_lb_sound",
+    "DeletionLabs.mertens_sum_lb_sound",
+    "DeletionLabs.multi_del_prune_sound",
+    "DeletionLabs.delEnergyT_neg",
+    "DeletionLabs.Constructive.delEnergyT_reverse",
+    "DeletionLabs.delEnergyT_mod4",
+    "DeletionLabs.delEnergyT_strict_beat_drops_by_4",
+    "DeletionLabs.altFlip_breaks_delEnergyT2",
+    "DeletionLabs.Constructive.legendre_t1_chamberA_le_7_12",
+    "DeletionLabs.Constructive.legendre_t1_chamberB_le_7_12",
+    "DeletionLabs.Constructive.legendre_t1_witness_ge_7_12",
+    "DeletionLabs.Constructive.legendre_t2_ridge_le_f2_star",
+    "DeletionLabs.Constructive.legendre_t2_witness_pos"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true,
+  "lake_dir": "lean",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "challenge_file": "lean/Challenge.lean",
+  "comparator_hash": "4aa0aab94ccce45c650c3c09dbbd77d63917df9b955edd0c082a2f3e7d02136e",
+  "file_sha256": {
+    "lean/Challenge.lean": "422d6cb3da5941884015c411aefaa0a45b84e78e03cf0c4e4c88ca26e34fcf02",
+    "lean/DeletionLabsUmbrella.lean": "c1fca84c5ed27cab1913531e3da9ba8c201343bf29ce74e9a348323c5997c477",
+    "lean/DeletionLabs.lean": "a6fd45652fda780a640722dd598496aa359cf94774901399a6c182ab23ddf095",
+    "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "lean/lakefile.toml": "df1f43418109a880b63fa23ea2ac310e07db41039cb7cfdb1b99a89cab3538cb",
+    "lean/lake-manifest.json": "6c5b5e15a583a7ea0999517d0621bea6b2dd7774902c954b66fb12610d4c14f2"
+  },
+  "paranoid_kernel_receipt": {
+    "lean_check_level": "KERNEL_PARANOID",
+    "kernels_passed": [
+      "con-leche",
+      "con-ron",
+      "lean-kernel-challenge",
+      "leanchecker-paranoid",
+      "nanoda_bin"
+    ],
+    "kernels_skipped": [
+      "lean4lean:incompatible_olean_header_v4.36.0"
+    ],
+    "paranoid_theorems_checked": 26,
+    "note": "100% Pure-Init Lean 4.36.0 (0 Mathlib, 0 Classical.choice across all 26 Challenge.lean audited theorems via untouched lean/DeletionLabs.lean + constructive umbrella lean/DeletionLabsUmbrella.lean); full NDJSON export of all 26 theorems replays cleanly across leanchecker-paranoid, nanoda_bin, con-leche, and con-ron.",
+    "verify_command": "agy-verify publish-audit --repo deletion-labs-frontier --paranoid --palomar-ready --pretty"
+  }
+}

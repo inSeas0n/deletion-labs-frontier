@@ -1,0 +1,342 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Deletion-Robust Low-Autocorrelation Binary Sequences: Exact Symmetry Collapse, General t-Deletion Legendre Ceilings, Fresnel Chirp zeta(5) Resonance Theory, and Exact Optima Through n = 47"
+  description: >-
+    Pure Init-only Lean 4 (v4.36.0, 0 Mathlib) formalization proving all 26 headline theorems
+    of Deletion-LABS (MinMax Arena P102): single- and multi-deletion symmetry collapse (negation
+    and reversal invariance, alternating-flip invariance breaking for t=1 and t=2), Cross-Cut
+    Lag-Shift Decompositions (t=1 two-block and t=2 three-block), Universal Cross-Cut Parseval
+    Identity, generalized t-deletion mod-4 parity and strict-beat -4 energy quantization, GPU
+    endpoint-deletion shift and O(n) Gray-code flip update identities, Multi-Deletion Mertens
+    pruning soundness, and exact integer / Z[sqrt(71)] algebraic certificates for the t=1 (12/7)
+    and t=2 ((326328 - 852*sqrt(71))/244349) Rotated Legendre merit-factor ceilings. Restated and
+    axiom-pinned in lean/Challenge.lean via the minimal-import umbrella lean/DeletionLabsUmbrella.lean
+    (26/26 audited theorems strictly <= {propext, Quot.sound}, 0 Classical.choice, 0 sorryAx,
+    0 native_decide), independently replayed end-to-end across 5 kernels (Lean 4.36.0,
+    leanchecker-paranoid, nanoda_bin, con-leche, con-ron) and paired with 3 failing negative
+    controls (lean/neg/).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "cs.IT"
+    - "cs.LO"
+    - "math.NT"
+  msc2020:
+    - "94A55"
+    - "05B10"
+    - "11B83"
+    - "68V15"
+
+sources:
+  - title: "Deletion-Robust Low-Autocorrelation Binary Sequences: Exact Symmetry Collapse, General t-Deletion Legendre Ceilings, Fresnel Chirp zeta(5) Resonance Theory, and Exact Optima Through n = 47"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25193546"
+    type: "article"
+    location: "Sections 2-3 (Table 1: 26 Formal Theorems in DeletionLabs.lean, v1.0.0)"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+    note: "Zenodo v1.0.0 DOI (2026-12-14); Concept DOI: https://doi.org/10.5281/zenodo.25193545; Author ORCID: https://orcid.org/0009-0007-1081-324X; manuscript source at paper/deletion_labs.tex."
+
+related_formalizations:
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with Patrick Hayden's Palomar minimal-import Challenge.lean,
+      formalization.yaml (v0.4), and comparator.json verification convention (arXiv:2611.21749);
+      mathematically independent Deletion-LABS development using Pure-Init Lean 4.36.0 with zero
+      Mathlib and zero Classical.choice across all 26 Challenge.lean audited theorems.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon xHigh"
+      framework: "Antigravity"
+      tool_setup: "Pure-Init Lean 4.36.0 Lake build, #guard_msgs constructive axiom pinning, 3/3 negative controls, and agy-verify 5-kernel replay"
+      cost:
+        hardware: "CPU-only Lean 4.36.0 verification (0 B GPU)"
+  notes: >-
+    Research direction, proof architecture, and verification gates were directed and reviewed by
+    Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon xHigh; all
+    Lean 4.36.0 theorems, negative controls, and independent external kernel replays
+    (leanchecker-paranoid, nanoda_bin, con-leche, con-ron) were independently machine-checked.
+    Independent research by Jordan D. Endres; not affiliated with, endorsed by, sponsored by, or
+    officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature
+    Portfolio.
+
+status:
+  scope: >-
+    Covers the archived Pure-Init Lean 4.36.0 proof file lean/DeletionLabs.lean (preserved
+    byte-for-byte unchanged, 0 sorry, 0 Mathlib), the minimal-import constructive umbrella
+    lean/DeletionLabsUmbrella.lean, the Hayden-style audit module lean/Challenge.lean, and 3
+    failing negative controls (lean/neg/). Of the 26 headline theorems in lean/DeletionLabs.lean,
+    20 already depend strictly on <= {propext, Quot.sound}; the remaining 6 (delEnergyT_reverse,
+    legendre_t1_chamberA_le_7_12, legendre_t1_chamberB_le_7_12, legendre_t1_witness_ge_7_12,
+    legendre_t2_ridge_le_f2_star, legendre_t2_witness_pos) used Classical.choice via grind/simp in
+    the archived file. To eliminate Classical.choice without modifying lean/DeletionLabs.lean,
+    lean/DeletionLabsUmbrella.lean supplies constructive (<= {propext, Quot.sound}, 0 Classical.choice)
+    proofs of those exact 6 theorem statements in namespace DeletionLabs.Constructive. All 26
+    theorems restated and axiom-pinned in lean/Challenge.lean (20 from lean/DeletionLabs.lean +
+    6 from lean/DeletionLabsUmbrella.lean) depend strictly on <= {propext, Quot.sound}.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+  lean_toolchain: "leanprover/lean4:v4.36.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "cd lean && lake build && agy-verify publish-audit --repo deletion-labs-frontier --paranoid --palomar-ready --pretty"
+  main_results:
+    - declaration: "DeletionLabs.delEnergy_neg"
+      file: "lean/DeletionLabs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "DeletionLabs.delEnergy_reverse"
+      file: "lean/DeletionLabs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "DeletionLabs.energy_altFlip"
+      file: "lean/DeletionLabs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "DeletionLabs.autocorr_deleteAt_decomp"
+      file: "lean/DeletionLabs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "DeletionLabs.autocorr_deleteAt_altFlip"
+      file: "lean/DeletionLabs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "DeletionLabs.autocorr_three_block_decomp"
+      file: "lean/DeletionLabs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "DeletionLabs.altFlip_breaks_delEnergy"
+      file: "lean/DeletionLabs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "DeletionLabs.crossCorr_sq_sum_eq_parseval"
+      file: "lean/DeletionLabs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "DeletionLabs.delEnergy_mod4"
+      file: "lean/DeletionLabs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "DeletionLabs.strict_beat_drops_by_4"
+      file: "lean/DeletionLabs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "DeletionLabs.autocorr_delete_last_eq_delete_first_shift"
+      file: "lean/DeletionLabs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "DeletionLabs.autocorr_flipAt"
+      file: "lean/DeletionLabs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "DeletionLabs.gray_sq_delta"
+      file: "lean/DeletionLabs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "DeletionLabs.mertens_lag_lb_sound"
+      file: "lean/DeletionLabs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "DeletionLabs.mertens_sum_lb_sound"
+      file: "lean/DeletionLabs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "DeletionLabs.multi_del_prune_sound"
+      file: "lean/DeletionLabs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "DeletionLabs.delEnergyT_neg"
+      file: "lean/DeletionLabs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "DeletionLabs.Constructive.delEnergyT_reverse"
+      file: "lean/DeletionLabsUmbrella.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "DeletionLabs.delEnergyT_mod4"
+      file: "lean/DeletionLabs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "DeletionLabs.delEnergyT_strict_beat_drops_by_4"
+      file: "lean/DeletionLabs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "DeletionLabs.altFlip_breaks_delEnergyT2"
+      file: "lean/DeletionLabs.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "DeletionLabs.Constructive.legendre_t1_chamberA_le_7_12"
+      file: "lean/DeletionLabsUmbrella.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "DeletionLabs.Constructive.legendre_t1_chamberB_le_7_12"
+      file: "lean/DeletionLabsUmbrella.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "DeletionLabs.Constructive.legendre_t1_witness_ge_7_12"
+      file: "lean/DeletionLabsUmbrella.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "DeletionLabs.Constructive.legendre_t2_ridge_le_f2_star"
+      file: "lean/DeletionLabsUmbrella.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "DeletionLabs.Constructive.legendre_t2_witness_pos"
+      file: "lean/DeletionLabsUmbrella.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    All 26 headline algebraic, combinatorial, parity, Mertens pruning, GPU Gray/endpoint update,
+    and t=1 / t=2 Rotated Legendre polynomial/Z[sqrt(71)] certificate theorems in
+    lean/Challenge.lean are 100% Pure-Init constructive (0 Mathlib, 0 Classical.choice, 0 sorryAx)
+    via lean/DeletionLabs.lean (20 theorems) and lean/DeletionLabsUmbrella.lean (6 constructive
+    re-proofs). Asymptotic Weil-Perel'muter character-sum bounds, 13-chamber Bernstein symbolic
+    certification for t=2, Fresnel chirp zeta(5) resonance experiments, exhaustive CUDA SWAR/dp4a
+    optima through n=47 (1,192 SHA-256 outer shards), and L4-Tabu n=200 (F_del=3.0188) witnesses
+    are verified separately by zero-shared-code Python/SymPy/C++20 auditors (verify_all.py) and
+    SHA-256 ledgers rather than claimed as Lean theorems.
+
+review:
+  status: "author-verified"
+  notes: >-
+    Verified end-to-end via Pure-Init Lean 4.36.0 Lake build (10 jobs, 0 sorry, 0 warnings),
+    strict Challenge.lean #guard_msgs constructive axiom pinning (26/26 theorems <=
+    {propext, Quot.sound}), isolated hard-negative T2-HN1 axiom-pollution rejection test (both
+    sorry and Classical.choice fail verification), 3/3 failing negative controls (lean/neg/),
+    CPU verification suite (verify_all.py, 0 B GPU), and agy-verify publish-audit --paranoid
+    --palomar-ready passing all 5 kernels (lean-kernel-challenge, leanchecker-paranoid,
+    nanoda_bin, con-leche, con-ron).
+
+alignment:
+  namespace: "DeletionLabs"
+  statements:
+    - source: "Paper Section 2.1 (Single-Deletion Negation, Reversal, and Classical Alt-Flip Invariance)"
+      lean: "DeletionLabs.{delEnergy_neg,delEnergy_reverse,energy_altFlip}"
+      file: "lean/DeletionLabs.lean"
+      status: "Proved"
+    - source: "Paper Section 2.1 (Cross-Cut Lag-Shift Decompositions for t=1 and t=2 & Symmetry Collapse)"
+      lean: "DeletionLabs.{autocorr_deleteAt_decomp,autocorr_deleteAt_altFlip,autocorr_three_block_decomp,altFlip_breaks_delEnergy}"
+      file: "lean/DeletionLabs.lean"
+      status: "Proved"
+    - source: "Paper Section 2.2 (Universal Cross-Cut Parseval Identity)"
+      lean: "DeletionLabs.crossCorr_sq_sum_eq_parseval"
+      file: "lean/DeletionLabs.lean"
+      status: "Proved"
+    - source: "Paper Section 2.3 (Single-Deletion Mod-4 Parity & Strict-Beat -4 Energy Quantization)"
+      lean: "DeletionLabs.{delEnergy_mod4,strict_beat_drops_by_4}"
+      file: "lean/DeletionLabs.lean"
+      status: "Proved"
+    - source: "Paper Section 4 (GPU Endpoint-Deletion Shift & O(n) Gray-Code Flip Identities)"
+      lean: "DeletionLabs.{autocorr_delete_last_eq_delete_first_shift,autocorr_flipAt,gray_sq_delta}"
+      file: "lean/DeletionLabs.lean"
+      status: "Proved"
+    - source: "Paper Section 4 (Multi-Deletion Mertens Branch-and-Bound Pruning Soundness)"
+      lean: "DeletionLabs.{mertens_lag_lb_sound,mertens_sum_lb_sound,multi_del_prune_sound}"
+      file: "lean/DeletionLabs.lean"
+      status: "Proved"
+    - source: "Paper Section 2.4 (Generalized t-Deletion Negation, Parity, Strict-Beat & t=2 Alt-Flip Collapse)"
+      lean: "DeletionLabs.{delEnergyT_neg,delEnergyT_mod4,delEnergyT_strict_beat_drops_by_4,altFlip_breaks_delEnergyT2}"
+      file: "lean/DeletionLabs.lean"
+      status: "Proved"
+    - source: "Paper Section 2.4 (Generalized t-Deletion Reversal Invariance — Constructive Proof)"
+      lean: "DeletionLabs.Constructive.delEnergyT_reverse"
+      file: "lean/DeletionLabsUmbrella.lean"
+      status: "Proved"
+    - source: "Paper Section 3 (Exact t=1 12/7 & t=2 Z[sqrt(71)] Rotated Legendre Ceiling Certificates — Constructive Proofs)"
+      lean: "DeletionLabs.Constructive.{legendre_t1_chamberA_le_7_12,legendre_t1_chamberB_le_7_12,legendre_t1_witness_ge_7_12,legendre_t2_ridge_le_f2_star,legendre_t2_witness_pos}"
+      file: "lean/DeletionLabsUmbrella.lean"
+      status: "Proved"
