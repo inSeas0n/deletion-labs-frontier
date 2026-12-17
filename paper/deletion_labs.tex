@@ -211,7 +211,7 @@ Writing $|b(z)|^2 = \sum_{\Delta=-t}^{t} z^{-\Delta} Q_\Delta(z)$ with $Q_\Delta
 \begin{aligned}
   2 E(b) + (p-t)^2
   &= \sum_{\Delta = -t}^{t} \frac{1}{2\pi}\int_0^{2\pi} |Q_\Delta(e^{i\theta})|^2\,d\theta \\
-  &\quad + \sum_{\Delta \neq \Delta'} \frac{1}{2\pi}\int_0^{2\pi} e^{i(\Delta' - \Delta)\theta} Q_\Delta(e^{i\theta}) \overline{Q_{\Delta'}(e^{i\theta})}\,d\theta.
+  &+ \sum_{\Delta \neq \Delta'} \frac{1}{2\pi}\int_0^{2\pi} e^{i(\Delta' - \Delta)\theta} Q_\Delta(e^{i\theta}) \overline{Q_{\Delta'}(e^{i\theta})}\,d\theta.
 \end{aligned}
   \label{eq:l4-shift-split}
 \end{equation}
@@ -529,17 +529,6 @@ Table~\ref{tab:exact40-47} reports all eight newly proved global optima, extendi
 \section{Large-Length GPU Discovery (\texorpdfstring{$n = 53..200$}{n = 53..200}) and Crossing \texorpdfstring{$\Fdel > 3.00$}{Fdel > 3.00}}
 \label{sec:discovery}
 
-The deep 1-flip cliffs in Table~\ref{tab:exact40-47} ($+32$ to $+100$, widening to $+252$ at $n = 200$) explain why naive local search stalls rapidly on Deletion-LABS. To map the high-merit frontier beyond exact enumeration, we built a block-per-replica \texttt{sm\_89} GPU solver (\texttt{cuda/p102\_gpu\_pt.cu}, $< 12\text{ MiB}$ VRAM) where each thread $p < n$ owns deletion $p$ and its autocorrelation vector $C_p[1..n-2]$ (resident in \texttt{\_\_shared\_\_} for $n \le 128$ and in the $48\text{ MiB}$ L2 cache for $128 < n \le 256$). Evaluating any 1-bit flip across all $n$ deletions simultaneously executes in $O(n)$ parallel operations ($35\text{--}61\text{ Mmoves/s}$).
-
-Our solver combines three mechanisms:
-(1) \emph{$L_4$-smoothed minimax guidance} minimizing $(1 - \lambda)\Edel(s) + \lambda \big(\frac{1}{n}\sum_p E_p^4\big)^{1/4}$ across walkers ($\lambda \in [0.10, 0.90]$) to break flat $\max_p$ plateaus while keeping aspiration strictly on exact integer $\Edel$;
-(2) \emph{deep full-neighborhood steepest-descent Tabu search} ($75\%$ of blocks, $3{,}000\text{--}4{,}000$ uninterrupted steps per epoch, inspired by ref.~\citenum{boskovic2017}) coupled with non-local \emph{Delete-and-Reinsert (bit-slide)} and subsegment-reversal cliff-jumping moves; and
-(3) \emph{geometric Parallel Tempering} ($25\%$ of blocks) feeding fresh basins via memetic 2-point crossover.
-
-\paragraph{Audit of Standing $n = 53..80$ Records.} Fitting $\Fdel(n) \approx 0.578 + 0.531\ln n$ over $n = 32..80$ identified the nine largest negative-residual dip instances ($n \in \{53, 59, 62, 63, 64, 71, 74, 77, 80\}$). Running $> 1.6 \times 10^{10}$ exact GPU moves across both cascade-seeded and blind passes rediscovered the standing $n = 53$ record ($\Edel = 514$) blind in $5.4\text{ s}$ and produced $0/9$ strict improvements, corroborating that standing $n = 53..80$ leaders occupy deeply isolated basins.
-
-\paragraph{New Beyond-Arena Benchmarks ($n = 100..200$).} Running $100\%$ blind from scratch on $n \in \{100, 128, 150, 200\}$ yields the first high-merit Deletion-LABS benchmarks beyond $n = 80$ (Table~\ref{tab:beyond}), breaking the $\Fdel > 3.00$ milestone at $n = 200$ ($\Edel = 6559$, $\Fdel = 3.0188$, $\Fint = 4.7393$, $+252$ 1-flip cliff). Every sequence was independently re-verified in exact \texttt{int64} arithmetic with exact mod-4 parity. Visually, the $n = 200$ sequence (Fig.~\ref{fig:n200-stripe}) is a textbook quantized Nyquist-to-DC linear chirp terminating in $19$ consecutive \texttt{1}s ($0.950\sqrt{2n}$).
-
 \begin{table*}[t]
 \centering
 \caption{Independently verified blind-discovery benchmarks beyond MinMax Arena ($n = 100..200$).}
@@ -590,6 +579,17 @@ Our solver combines three mechanisms:
 \label{fig:n200-stripe}
 \end{figure*}
 
+The deep 1-flip cliffs in Table~\ref{tab:exact40-47} ($+32$ to $+100$, widening to $+252$ at $n = 200$) explain why naive local search stalls rapidly on Deletion-LABS. To map the high-merit frontier beyond exact enumeration, we built a block-per-replica \texttt{sm\_89} GPU solver (\texttt{cuda/p102\_gpu\_pt.cu}, $< 12\text{ MiB}$ VRAM) where each thread $p < n$ owns deletion $p$ and its autocorrelation vector $C_p[1..n-2]$ (resident in \texttt{\_\_shared\_\_} for $n \le 128$ and in the $48\text{ MiB}$ L2 cache for $128 < n \le 256$). Evaluating any 1-bit flip across all $n$ deletions simultaneously executes in $O(n)$ parallel operations ($35\text{--}61\text{ Mmoves/s}$).
+
+Our solver combines three mechanisms:
+(1) \emph{$L_4$-smoothed minimax guidance} minimizing $(1 - \lambda)\Edel(s) + \lambda \big(\frac{1}{n}\sum_p E_p^4\big)^{1/4}$ across walkers ($\lambda \in [0.10, 0.90]$) to break flat $\max_p$ plateaus while keeping aspiration strictly on exact integer $\Edel$;
+(2) \emph{deep full-neighborhood steepest-descent Tabu search} ($75\%$ of blocks, $3{,}000\text{--}4{,}000$ uninterrupted steps per epoch, inspired by ref.~\citenum{boskovic2017}) coupled with non-local \emph{Delete-and-Reinsert (bit-slide)} and subsegment-reversal cliff-jumping moves; and
+(3) \emph{geometric Parallel Tempering} ($25\%$ of blocks) feeding fresh basins via memetic 2-point crossover.
+
+\paragraph{Audit of Standing $n = 53..80$ Records.} Fitting $\Fdel(n) \approx 0.578 + 0.531\ln n$ over $n = 32..80$ identified the nine largest negative-residual dip instances ($n \in \{53, 59, 62, 63, 64, 71, 74, 77, 80\}$). Running $> 1.6 \times 10^{10}$ exact GPU moves across both cascade-seeded and blind passes rediscovered the standing $n = 53$ record ($\Edel = 514$) blind in $5.4\text{ s}$ and produced $0/9$ strict improvements, corroborating that standing $n = 53..80$ leaders occupy deeply isolated basins.
+
+\paragraph{New Beyond-Arena Benchmarks ($n = 100..200$).} Running $100\%$ blind from scratch on $n \in \{100, 128, 150, 200\}$ yields the first high-merit Deletion-LABS benchmarks beyond $n = 80$ (Table~\ref{tab:beyond}), breaking the $\Fdel > 3.00$ milestone at $n = 200$ ($\Edel = 6559$, $\Fdel = 3.0188$, $\Fint = 4.7393$, $+252$ 1-flip cliff). Every sequence was independently re-verified in exact \texttt{int64} arithmetic with exact mod-4 parity. Visually, the $n = 200$ sequence (Fig.~\ref{fig:n200-stripe}) is a textbook quantized Nyquist-to-DC linear chirp terminating in $19$ consecutive \texttt{1}s ($0.950\sqrt{2n}$).
+
 \section{Open Problems and Conclusion}
 \label{sec:conclusion}
 
@@ -599,6 +599,27 @@ We have established a formal, analytic, and computational foundation for deletio
   \item \textbf{Uniform $M \to \infty$ Limit Interchange for Hard Clipping:} Prove rigorously that $\|B - B^{(M)}\|_{L^4}^4 / n^2 \to 0$ uniformly in $n$ as $M \to \infty$ for the discontinuous nonlinearity $\operatorname{sgn}(\cos \theta)$ (empirically $O(1/M^2)$ uniformly in $n$), upgrading Proposition~\ref{prop:fresnel} to an unconditional theorem for binary chirps.
   \item \textbf{Large-$t$ Rotated Legendre Scaling:} Using Theorem~\ref{thm:legendre-surface}, determine the asymptotic decay rate of $\sup_r \lim_{p\to\infty} F_{t\text{-del}}(\chi_p^{(r)})$ as $t \to \infty$ beyond our exact $t = 1$ ($12/7$) and $t = 2$ ($1.3061$) ceilings.
 \end{enumerate}
+
+\begin{table*}[t]
+\centering
+\caption{Cryptographic outer-shard JSONL ledger SHA-256 digests (LF-normalized) for exact Deletion-LABS proofs $n = 40..47$.}
+\label{tab:sha-digests}
+\footnotesize
+\begin{tabular}{@{}cccl@{}}
+\toprule
+\jdheadrow \textsf{\textbf{$n$}} & \textsf{\textbf{$\Edel^\star$}} & \textsf{\textbf{Shards}} & \textsf{\textbf{Ledger File SHA-256 (LF)}} \\
+\midrule
+40 & 299 & 33 & \texttt{c31f28c284a44bc68d72d982fcdb75fbbf675db3eee9be5a1047292771541eba} \\
+41 & 316 & 33 & \texttt{abb8f2e19b1f545abb0b3d83e1022f624f82c4264557f0783adcb0db1a30a5d6} \\
+42 & 320 & 33 & \texttt{5ce4eec86839fc9a130098cbb8dd60dad315bfa82bbef2e5717e273e61cb3a5b} \\
+43 & 349 & 65 & \texttt{ca9db8a62d1c76f5bfe962d5264e6e7b8b82f95e503a96dc01ab9057c9a1a1f0} \\
+44 & 361 & 129 & \texttt{454fda3f4183739a3e04ed6b4eaca7e558a9ea649c336c8bb82470376191cd93} \\
+45 & 374 & 129 & \texttt{c1f7e5736943ce4ac0fa41d1743ca107bdb36b65e38b987a96c0fedbc19680a3} \\
+46 & 394 & 257 & \texttt{f3d44a9fe3ec904579f9d71edab69b06c8db65cf80f778c9fd6b192ef6d52d1e} \\
+47 & 411 & 513 & \texttt{a08f2282b1a2b650bc5053b1ba1f1243cc9eb38e63d6b877527bc155f2aef11d} \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
 \begin{naturemethods}
 \begin{jdreportingcard}
@@ -615,7 +636,7 @@ We have established a formal, analytic, and computational foundation for deletio
 \natavail{Independent Research \& Non-Affiliation Disclaimer}{This work is independent research by Jordan~D.\ Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio; any references to Gemini, Google, or Nature styles denote third-party tools or typographic conventions, and all trademarks belong to their respective owners.}
 \end{naturemethods}
 
-{\footnotesize
+{\footnotesize\setlength{\bibsep}{1.2pt plus 0.3pt}
 \begin{thebibliography}{11}
 \bibitem{golay1977}
 M.~J.~E. Golay, ``Sieves for low autocorrelation binary sequences,'' \emph{IEEE Trans.\ Inf.\ Theory}, vol.~23, no.~1, pp.~43--51, 1977.
@@ -653,26 +674,6 @@ B.~Bo\v{s}kovi\'{c}, J.~Brest, and W.~U\v{s}aj, ``Low-autocorrelation binary seq
 }
 
 \appendix
-\begin{table*}[t]
-\centering
-\caption{Cryptographic outer-shard JSONL ledger SHA-256 digests (LF-normalized) for exact Deletion-LABS proofs $n = 40..47$.}
-\label{tab:sha-digests}
-\footnotesize
-\begin{tabular}{@{}cccl@{}}
-\toprule
-\jdheadrow \textsf{\textbf{$n$}} & \textsf{\textbf{$\Edel^\star$}} & \textsf{\textbf{Shards}} & \textsf{\textbf{Ledger File SHA-256 (LF)}} \\
-\midrule
-40 & 299 & 33 & \texttt{c31f28c284a44bc68d72d982fcdb75fbbf675db3eee9be5a1047292771541eba} \\
-41 & 316 & 33 & \texttt{abb8f2e19b1f545abb0b3d83e1022f624f82c4264557f0783adcb0db1a30a5d6} \\
-42 & 320 & 33 & \texttt{5ce4eec86839fc9a130098cbb8dd60dad315bfa82bbef2e5717e273e61cb3a5b} \\
-43 & 349 & 65 & \texttt{ca9db8a62d1c76f5bfe962d5264e6e7b8b82f95e503a96dc01ab9057c9a1a1f0} \\
-44 & 361 & 129 & \texttt{454fda3f4183739a3e04ed6b4eaca7e558a9ea649c336c8bb82470376191cd93} \\
-45 & 374 & 129 & \texttt{c1f7e5736943ce4ac0fa41d1743ca107bdb36b65e38b987a96c0fedbc19680a3} \\
-46 & 394 & 257 & \texttt{f3d44a9fe3ec904579f9d71edab69b06c8db65cf80f778c9fd6b192ef6d52d1e} \\
-47 & 411 & 513 & \texttt{a08f2282b1a2b650bc5053b1ba1f1243cc9eb38e63d6b877527bc155f2aef11d} \\
-\bottomrule
-\end{tabular}
-\end{table*}
 
 \section{Verified Sequences Beyond MinMax Arena (\texorpdfstring{$n = 100..200$}{n = 100..200})}
 \label{app:beyond}
